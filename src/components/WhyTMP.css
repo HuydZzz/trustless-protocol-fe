@@ -97,17 +97,6 @@
   color: var(--text-2);
 }
 
-.audit__strike {
-  position: absolute;
-  left: -4px;
-  right: -4px;
-  top: 50%;
-  height: 1px;
-  background: var(--danger);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
 .audit__verdict--tmp {
   color: var(--accent);
 }

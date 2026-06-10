@@ -65,11 +65,6 @@ export default function WhyTMP() {
               scrambleText: { text: verdict.dataset.text, chars: '01/<>#', speed: 1 },
               ease: 'none',
             })
-            gsap.fromTo(
-              row.querySelector('.audit__strike'),
-              { scaleX: 0 },
-              { scaleX: 1, duration: 0.7, ease: 'power3.inOut', delay: 0.4 },
-            )
           },
         })
       })
@@ -109,10 +104,7 @@ export default function WhyTMP() {
               </div>
               <div className="audit__cell audit__cell--existing">
                 <ExistingDiagram />
-                <p className="audit__verdict mono">
-                  <span className="audit__strike" aria-hidden="true" />
-                  {row.existing.verdict}
-                </p>
+                <p className="audit__verdict mono">{row.existing.verdict}</p>
                 <p className="audit__detail">{row.existing.detail}</p>
               </div>
             </div>
