@@ -37,11 +37,11 @@ export default function Usecases() {
       setActive(0)
 
       const drawCard = (card) => {
-        const strokes = card.querySelectorAll('.uc-icon *')
+        const icon = card.querySelector('.uc-icon')
         gsap.fromTo(
-          strokes,
-          { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 1, stagger: 0.05, ease: 'power2.inOut', overwrite: 'auto' },
+          icon,
+          { autoAlpha: 0, scale: 0.5, rotate: -8 },
+          { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(1.6)', overwrite: 'auto' },
         )
       }
 
