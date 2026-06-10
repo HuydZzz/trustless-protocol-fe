@@ -15,10 +15,9 @@
 
 .uc__header {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .uc__title {
@@ -30,9 +29,11 @@
 }
 
 .uc__note {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
   color: var(--text-3);
-  text-transform: lowercase;
-  letter-spacing: 0.06em;
 }
 
 /* rail */

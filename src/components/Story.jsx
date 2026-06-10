@@ -78,12 +78,15 @@ export default function Story() {
                 { yPercent: 0, duration: 0.1, stagger: 0.018, ease: 'power2.out' },
                 at,
               )
-              tl.fromTo(
-                beat.querySelectorAll('.story__extra'),
-                { autoAlpha: 0, y: 30 },
-                { autoAlpha: 1, y: 0, duration: 0.08, stagger: 0.015, ease: 'power2.out' },
-                at + 0.04,
-              )
+              const extras = beat.querySelectorAll('.story__extra')
+              if (extras.length) {
+                tl.fromTo(
+                  extras,
+                  { autoAlpha: 0, y: 30 },
+                  { autoAlpha: 1, y: 0, duration: 0.08, stagger: 0.015, ease: 'power2.out' },
+                  at + 0.04,
+                )
+              }
             }
             if (hold !== null) {
               tl.to(beat, { autoAlpha: 0, y: -40, duration: 0.05, ease: 'power1.out' }, hold)
@@ -175,15 +178,15 @@ export default function Story() {
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
               The middleware infrastructures (a.k.a bridges, oracles,&hellip;) that
-              connect blockchains are <em>expensive</em> — and{' '}
-              <em>nowhere near as secure</em> as the chains they connect to.
+              help connect to blockchains are <em>Expensive</em> and{' '}
+              <em>No Where Near As Secure</em> as the blockchains they connect to.
             </h2>
             <div className="story__stat story__extra">
               <span className="story__counter" aria-label="3 billion dollars">
                 $3B
               </span>
               <span className="story__stat-caption mono">
-                Responsible for $3B hacked
+                They are responsible for $3B hacked
               </span>
             </div>
             <ul className="story__incidents story__extra" aria-label="Bridge exploits">
@@ -199,13 +202,11 @@ export default function Story() {
           {/* Beat C */}
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
-              TMP is the solution. With TMP, blockchains can talk{' '}
-              <span className="story__accent">by themselves</span>.
+              Trustless Messaging Protocol is the solution. With Trustless Messaging
+              Protocol, blockchains can talk{' '}
+              <span className="story__accent">by themselves</span>. Your on-chain
+              data will be transportable, secured by its own source blockchain.
             </h2>
-            <p className="story__sub story__extra">
-              Your on-chain data will be transportable — secured by its own source
-              blockchain.
-            </p>
           </article>
         </div>
       </div>

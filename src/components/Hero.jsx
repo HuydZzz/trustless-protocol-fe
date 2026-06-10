@@ -26,7 +26,7 @@ export default function Hero() {
             { yPercent: 0, duration: 1.1, stagger: 0.09, ease: 'power4.out' },
           )
           .fromTo(
-            '.hero__note, .hero__aside',
+            '.hero__aside',
             { autoAlpha: 0, y: 24 },
             { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' },
             0.35,
@@ -80,22 +80,19 @@ export default function Hero() {
     <section ref={rootRef} id="hero" className="hero section-pad">
       <div className="hero__inner">
         <div className="hero__main">
-          <div className="hero__left">
-            <h1 className="hero__title" aria-label="Trustless Messaging Protocol">
-              <span className="hero__line">
-                <span className="hero__word">
-                  Trust<span className="slash">/</span>less
-                </span>
+          <h1 className="hero__title" aria-label="Trustless Messaging Protocol">
+            <span className="hero__line">
+              <span className="hero__word">
+                Trust<span className="slash">/</span>less
               </span>
-              <span className="hero__line">
-                <span className="hero__word">Messaging</span>
-              </span>
-              <span className="hero__line">
-                <span className="hero__word">Protocol</span>
-              </span>
-            </h1>
-            <p className="hero__note mono">{HERO.note}</p>
-          </div>
+            </span>
+            <span className="hero__line">
+              <span className="hero__word">Messaging</span>
+            </span>
+            <span className="hero__line">
+              <span className="hero__word">Protocol</span>
+            </span>
+          </h1>
 
           <aside className="hero__aside">
             <p className="hero__tagline">{HERO.tagline}.</p>

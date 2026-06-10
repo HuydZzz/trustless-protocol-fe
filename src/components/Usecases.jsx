@@ -128,7 +128,7 @@ export default function Usecases() {
       <div className="uc__stage">
         <header className="uc__header section-pad">
           <h2 className="uc__title">{USECASES.sub}</h2>
-          <p className="uc__note mono">{USECASES.note}</p>
+          <h2 className="uc__note">{USECASES.note}</h2>
         </header>
 
         <div className="uc__viewport">

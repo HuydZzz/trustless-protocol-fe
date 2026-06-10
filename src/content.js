@@ -27,7 +27,7 @@ export const STORY = [
 ]
 
 export const COMPARISON = {
-  heading: 'Why TMP',
+  heading: 'Why Trustless Messaging Protocol',
   rows: [
     {
       label: 'Security',

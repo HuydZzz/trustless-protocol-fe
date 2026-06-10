@@ -1,46 +1,37 @@
 .audit {
-  position: relative;
-  height: 400vh;
-}
-
-.audit__stage {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(24px, 4vh, 48px);
-  overflow: hidden;
+  padding-top: clamp(100px, 14vh, 160px);
+  padding-bottom: clamp(100px, 14vh, 160px);
 }
 
 .audit__header {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(20px, 3vw, 48px);
-  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 5vh, 56px);
 }
 
 .audit__title {
   font-size: var(--fs-h2);
   font-weight: 300;
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 1.05;
+  max-width: 900px;
 }
 
-.audit__counter-wrap {
-  margin-left: auto;
-  color: var(--text-3);
-  font-size: 14px;
+/* compact comparison table — all three criteria visible, no pinned scroll */
+.audit__table {
+  display: flex;
+  flex-direction: column;
 }
-.audit__counter {
-  color: var(--accent);
+
+.audit__cols,
+.audit__row {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.45fr) 1fr 1fr;
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: start;
 }
 
 .audit__cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 4vw, 80px);
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
   color: var(--text-3);
 }
 
@@ -49,52 +40,20 @@
   align-items: center;
   gap: 8px;
   color: var(--text-1);
-  justify-self: start;
-}
-
-.audit__rows {
-  position: relative;
-  display: grid;
-  min-height: 52vh;
-}
-
-.audit__spine {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--line);
-  transform-origin: top center;
 }
 
 .audit__row {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 3vh, 32px);
+  padding: clamp(20px, 3vh, 32px) 0;
+  border-bottom: 1px solid var(--line);
   visibility: hidden;
   opacity: 0;
 }
 
 .audit__criterion {
-  font-size: clamp(28px, 3.4vw, 48px);
+  font-size: clamp(20px, 2.2vw, 30px);
   font-weight: 300;
   letter-spacing: -0.02em;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-}
-
-.audit__criterion-idx {
-  color: var(--text-3);
-  font-size: var(--fs-mono);
-}
-
-.audit__cells {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 4vw, 80px);
+  padding-top: 4px;
 }
 
 /* flat dark cards — no glass */
@@ -102,10 +61,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: clamp(20px, 2.6vw, 32px);
+  gap: 10px;
+  padding: clamp(16px, 1.8vw, 22px);
   border: 1px solid var(--line);
-  border-radius: clamp(18px, 2vw, 26px);
+  border-radius: clamp(16px, 1.6vw, 22px);
   background: rgba(14, 19, 17, 0.85);
   overflow: hidden;
 }
@@ -119,7 +78,7 @@
 }
 
 .diagram {
-  width: min(260px, 100%);
+  width: min(170px, 100%);
   height: auto;
   color: rgba(242, 245, 243, 0.45);
 }
@@ -134,7 +93,7 @@
 .audit__verdict {
   position: relative;
   width: fit-content;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-2);
 }
 
@@ -162,10 +121,9 @@
 }
 
 .audit__detail {
-  font-size: clamp(14px, 1.2vw, 16px);
-  line-height: 1.6;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.55;
   color: var(--text-2);
-  max-width: 460px;
 }
 
 .audit__cell--existing .audit__detail {
@@ -173,35 +131,35 @@
 }
 
 @media (max-width: 900px) {
-  .audit {
-    height: auto;
-  }
-  .audit__stage {
-    height: auto;
-    padding-top: 120px;
-    padding-bottom: 120px;
-    overflow: visible;
-  }
   .audit__cols {
     display: none;
   }
-  .audit__rows {
-    display: flex;
-    flex-direction: column;
-    gap: 72px;
-    min-height: 0;
-  }
-  .audit__spine {
-    display: none;
-  }
   .audit__row {
-    visibility: visible;
-    opacity: 1;
-  }
-  .audit__cells {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
-  .audit__counter-wrap {
-    display: none;
+  .audit__criterion {
+    padding-top: 0;
+  }
+  /* show column identity inside the cards on mobile */
+  .audit__cell--tmp::after {
+    content: 'TMP';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .audit__cell--existing::after {
+    content: 'EXISTING SOLUTION';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
   }
 }
