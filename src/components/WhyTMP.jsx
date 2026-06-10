@@ -51,13 +51,28 @@ export default function WhyTMP() {
               { autoAlpha: 0, y: 36 },
               { autoAlpha: 1, y: 0, duration: 0.9, delay: i * 0.06, ease: 'power3.out' },
             )
-            const paths = row.querySelectorAll(
-              '.diagram path, .diagram line, .diagram rect, .diagram circle',
-            )
+            const strokes = row.querySelectorAll('.diagram [stroke]:not(.d-solid):not(.d-dash)')
             gsap.fromTo(
-              paths,
+              strokes,
               { strokeDasharray: 1, strokeDashoffset: 1 },
-              { strokeDashoffset: 0, duration: 1.1, stagger: 0.04, ease: 'power2.inOut' },
+              { strokeDashoffset: 0, duration: 1, stagger: 0.05, ease: 'power2.inOut' },
+            )
+            const dashes = row.querySelectorAll('.diagram .d-dash')
+            if (dashes.length) {
+              gsap.fromTo(dashes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, delay: 0.3 })
+            }
+            const solids = row.querySelectorAll('.diagram .d-solid')
+            gsap.fromTo(
+              solids,
+              { autoAlpha: 0, scale: 0.4, transformOrigin: '50% 50%' },
+              {
+                autoAlpha: 1,
+                scale: 1,
+                duration: 0.7,
+                delay: 0.35,
+                stagger: 0.05,
+                ease: 'back.out(1.7)',
+              },
             )
             const verdict = row.querySelector('.audit__verdict--tmp')
             gsap.to(verdict, {
