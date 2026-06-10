@@ -79,21 +79,23 @@ export default function Hero() {
   return (
     <section ref={rootRef} id="hero" className="hero section-pad">
       <div className="hero__inner">
-        <p className="hero__note mono">{HERO.note}</p>
         <div className="hero__main">
-          <h1 className="hero__title" aria-label="Trustless Messaging Protocol">
-            <span className="hero__line">
-              <span className="hero__word">
-                Trust<span className="slash">/</span>less
+          <div className="hero__left">
+            <h1 className="hero__title" aria-label="Trustless Messaging Protocol">
+              <span className="hero__line">
+                <span className="hero__word">
+                  Trust<span className="slash">/</span>less
+                </span>
               </span>
-            </span>
-            <span className="hero__line">
-              <span className="hero__word">Messaging</span>
-            </span>
-            <span className="hero__line">
-              <span className="hero__word">Protocol</span>
-            </span>
-          </h1>
+              <span className="hero__line">
+                <span className="hero__word">Messaging</span>
+              </span>
+              <span className="hero__line">
+                <span className="hero__word">Protocol</span>
+              </span>
+            </h1>
+            <p className="hero__note mono">{HERO.note}</p>
+          </div>
 
           <aside className="hero__aside">
             <p className="hero__tagline">{HERO.tagline}.</p>
