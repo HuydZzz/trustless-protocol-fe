@@ -1,0 +1,29 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader__line {
+  color: var(--text-2);
+  letter-spacing: 0.14em;
+}
+
+.loader__line::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  margin-left: 6px;
+  background: var(--accent);
+  animation: caret 0.8s steps(1) infinite;
+  vertical-align: -2px;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}

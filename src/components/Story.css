@@ -1,0 +1,169 @@
+.story {
+  position: relative;
+  height: 600vh; /* 3 beats × 200vh runway */
+}
+
+.story__stage {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* left progress rail */
+.story__rail {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  z-index: 2;
+}
+
+.story__rail-line {
+  position: absolute;
+  top: -40px;
+  bottom: -40px;
+  left: 2.5px;
+  width: 1px;
+  background: var(--line);
+}
+
+.story__rail-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.story__rail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background 0.4s var(--ease-tmp), box-shadow 0.4s var(--ease-tmp);
+}
+.story__rail-dot.is-active {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 255, 148, 0.6);
+}
+
+.story__rail-label {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+/* stacked beats — each beat vertically centered in the stage, regardless of
+   how tall the tallest beat is (they all share the same grid cell) */
+.story__beats {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  padding-left: calc(var(--gutter) + 64px);
+}
+
+.story__beat {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.5vh, 36px);
+  max-width: 980px;
+  visibility: hidden;
+  opacity: 0;
+}
+.story__beat:first-child {
+  visibility: visible; /* GSAP takes over; avoids blank stage pre-init */
+}
+
+.story__statement {
+  font-size: var(--fs-statement);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.story__statement em {
+  font-style: normal;
+  color: var(--danger);
+}
+
+.story__accent {
+  color: var(--accent);
+}
+
+.story__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story__counter {
+  font-size: var(--fs-stat);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}
+
+.story__stat-caption {
+  color: var(--text-3);
+}
+
+.story__incidents {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+}
+
+.story__incidents li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-3);
+}
+
+.story__incident-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--danger);
+  opacity: 0.7;
+}
+
+.story__incident-loss {
+  color: var(--text-2);
+}
+
+.story__sub {
+  color: var(--text-2);
+  max-width: 620px;
+}
+
+@media (max-width: 800px) {
+  .story {
+    height: auto;
+  }
+  .story__stage {
+    height: auto;
+    overflow: visible;
+  }
+  .story__rail {
+    display: none;
+  }
+  .story__beats {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+    padding: 120px var(--gutter);
+  }
+  .story__beat {
+    visibility: visible;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,240 @@
+.audit {
+  position: relative;
+  height: 400vh;
+}
+
+.audit__stage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 4vh, 48px);
+  overflow: hidden;
+}
+
+.audit__header {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(20px, 3vw, 48px);
+  flex-wrap: wrap;
+}
+
+.audit__title {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.audit__counter-wrap {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 14px;
+}
+.audit__counter {
+  color: var(--accent);
+}
+
+.audit__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 80px);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--text-3);
+}
+
+.audit__col-label--tmp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-1);
+  justify-self: start;
+}
+
+.audit__rows {
+  position: relative;
+  display: grid;
+  min-height: 52vh;
+}
+
+.audit__spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform-origin: top center;
+}
+
+.audit__row {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vh, 32px);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.audit__criterion {
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.audit__criterion-idx {
+  color: var(--text-3);
+  font-size: var(--fs-mono);
+}
+
+.audit__cells {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 80px);
+}
+
+.audit__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: clamp(18px, 2vw, 26px);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.015) 45%,
+      rgba(255, 255, 255, 0.03)
+    ),
+    rgba(5, 8, 7, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 44px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.audit__cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 16% 0%, rgba(255, 255, 255, 0.1), transparent 55%);
+  pointer-events: none;
+}
+
+.audit__cell--existing {
+  color: var(--text-3);
+}
+
+.audit__cell--tmp {
+  border-color: rgba(0, 255, 148, 0.28);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 255, 148, 0.06),
+      rgba(255, 255, 255, 0.012) 45%,
+      rgba(0, 255, 148, 0.03)
+    ),
+    rgba(5, 8, 7, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(160, 255, 210, 0.18),
+    inset 0 -1px 0 rgba(0, 255, 148, 0.05),
+    0 16px 44px rgba(0, 0, 0, 0.35);
+}
+
+.diagram {
+  width: min(260px, 100%);
+  height: auto;
+  color: rgba(242, 245, 243, 0.45);
+}
+
+.diagram__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.audit__verdict {
+  position: relative;
+  width: fit-content;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.audit__strike {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 1px;
+  background: var(--danger);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.audit__verdict--tmp {
+  color: var(--accent);
+}
+.audit__verdict--tmp::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  margin-right: 10px;
+}
+
+.audit__detail {
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 460px;
+}
+
+.audit__cell--existing .audit__detail {
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .audit {
+    height: auto;
+  }
+  .audit__stage {
+    height: auto;
+    padding-top: 120px;
+    padding-bottom: 120px;
+    overflow: visible;
+  }
+  .audit__cols {
+    display: none;
+  }
+  .audit__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    min-height: 0;
+  }
+  .audit__spine {
+    display: none;
+  }
+  .audit__row {
+    visibility: visible;
+    opacity: 1;
+  }
+  .audit__cells {
+    grid-template-columns: 1fr;
+  }
+  .audit__counter-wrap {
+    display: none;
+  }
+}

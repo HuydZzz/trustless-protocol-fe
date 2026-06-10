@@ -1,0 +1,223 @@
+.uc {
+  position: relative;
+}
+
+.uc__stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3.5vh, 40px);
+  padding-top: 90px;
+  padding-bottom: 36px;
+  overflow: hidden;
+}
+
+.uc__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.uc__title {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  max-width: 700px;
+}
+
+.uc__note {
+  color: var(--text-3);
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+}
+
+/* rail */
+.uc__viewport {
+  overflow: hidden;
+}
+
+.uc__track {
+  display: flex;
+  gap: clamp(16px, 1.8vw, 28px);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  width: max-content;
+  will-change: transform;
+}
+
+.uc__card {
+  position: relative;
+  width: clamp(300px, 28vw, 410px);
+  height: clamp(380px, 52vh, 500px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 2.2vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: clamp(20px, 1.8vw, 28px);
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.015) 45%,
+      rgba(255, 255, 255, 0.03)
+    ),
+    rgba(5, 8, 7, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 44px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease-out-quint), box-shadow 0.4s var(--ease-out-quint);
+}
+.uc__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 16% 0%, rgba(255, 255, 255, 0.1), transparent 55%);
+  pointer-events: none;
+}
+.uc__card:hover {
+  border-color: rgba(0, 255, 148, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(160, 255, 210, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 44px rgba(0, 0, 0, 0.35);
+}
+
+.uc__card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-3);
+}
+
+.uc__card-tag {
+  opacity: 0.6;
+}
+
+.uc-icon {
+  width: clamp(80px, 7.5vw, 110px);
+  height: auto;
+  color: var(--accent);
+  align-self: center;
+}
+
+.uc__card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uc__card-title {
+  font-size: clamp(20px, 1.9vw, 27px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.uc__card-detail {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* CAD crosshair overlay */
+.uc__cross-x,
+.uc__cross-y {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(0, 255, 148, 0.25);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.uc__cross-x {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+}
+.uc__cross-y {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+}
+.uc__cross-readout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  font-size: 9px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+@media (pointer: fine) {
+  .uc__card:hover .uc__cross-x,
+  .uc__card:hover .uc__cross-y,
+  .uc__card:hover .uc__cross-readout {
+    opacity: 1;
+  }
+}
+
+/* progress */
+.uc__progress {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.uc__bar {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.uc__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.uc__count {
+  color: var(--text-3);
+  font-size: 13px;
+}
+.uc__counter {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .uc__stage {
+    min-height: 0;
+    padding-top: 110px;
+  }
+  .uc__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .uc__viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .uc__card {
+    scroll-snap-align: start;
+    width: min(82vw, 360px);
+    height: 440px;
+  }
+  .uc__progress {
+    display: none;
+  }
+}
