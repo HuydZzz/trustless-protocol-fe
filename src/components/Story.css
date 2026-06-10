@@ -98,7 +98,15 @@
 .story__stat {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
+}
+
+.story__stat-lead {
+  font-size: var(--fs-statement);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--text-1);
 }
 
 .story__counter {
@@ -107,10 +115,6 @@
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--danger);
-}
-
-.story__stat-caption {
-  color: var(--text-3);
 }
 
 .story__sub {

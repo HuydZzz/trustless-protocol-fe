@@ -175,11 +175,9 @@ export default function Story() {
               <em>Nowhere Near As Secure</em> as the blockchains they connect to.
             </h2>
             <div className="story__stat story__extra">
-              <span className="story__counter" aria-label="3 billion dollars">
-                $3B
-              </span>
-              <span className="story__stat-caption mono">
-                They are responsible for $3B hacked
+              <span className="story__stat-lead">They are responsible for</span>
+              <span className="story__counter" aria-label="3 billion dollars hacked">
+                $3B hacked
               </span>
             </div>
           </article>
