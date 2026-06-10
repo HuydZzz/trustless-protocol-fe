@@ -9,7 +9,7 @@ gsap.registerPlugin(useGSAP, ScrambleTextPlugin)
 const LINKS = [
   { label: 'Protocol', href: '#story' },
   { label: 'Why TMP', href: '#why-tmp' },
-  { label: 'Usecases', href: '#usecases' },
+  { label: 'Use cases', href: '#usecases' },
 ]
 
 export default function Nav() {

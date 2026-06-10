@@ -55,7 +55,7 @@ export const COMPARISON = {
       },
     },
     {
-      label: 'Usecases',
+      label: 'Use cases',
       tmp: {
         verdict: 'Flexible',
         detail: 'Support all types blockchain data as well as all types of integrations',
@@ -69,7 +69,7 @@ export const COMPARISON = {
 }
 
 export const USECASES = {
-  heading: 'Usecases',
+  heading: 'Use cases',
   sub: 'Generic data integration',
   note: '*not just cross-chain bridge',
   cards: [

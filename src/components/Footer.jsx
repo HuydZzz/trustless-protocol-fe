@@ -14,7 +14,7 @@ const COLUMNS = [
     links: [
       { label: 'The story', href: '#story' },
       { label: 'Why TMP', href: '#why-tmp' },
-      { label: 'Usecases', href: '#usecases' },
+      { label: 'Use cases', href: '#usecases' },
     ],
   },
   {
