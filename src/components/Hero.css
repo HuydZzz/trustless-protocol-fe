@@ -57,7 +57,7 @@
 }
 
 .hero__tagline {
-  font-size: clamp(26px, 2.6vw, 40px);
+  font-size: clamp(30px, 3.2vw, 48px);
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.2;
