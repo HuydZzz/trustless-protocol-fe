@@ -109,14 +109,6 @@
 .audit__verdict--tmp {
   color: var(--accent);
 }
-.audit__verdict--tmp::before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  margin-right: 10px;
-}
 
 .audit__detail {
   font-size: clamp(13px, 1.05vw, 15px);
