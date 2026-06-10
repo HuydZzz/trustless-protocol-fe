@@ -12,11 +12,11 @@
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background: rgba(17, 17, 17, 0.6);
+  background: rgba(7, 10, 9, 0.55);
 }
 
 .nav__logo {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 18px;
   letter-spacing: -0.02em;
 }

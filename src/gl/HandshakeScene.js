@@ -1,10 +1,10 @@
 import * as THREE from 'three'
 import glState from './glState'
 
-const BG = new THREE.Color('#111111')
-const WHITE = new THREE.Color('#cacaca')
-const ACCENT = new THREE.Color('#ff4300')
-const DANGER = new THREE.Color('#ff4300')
+const BG = new THREE.Color('#070a09')
+const WHITE = new THREE.Color('#f2f5f3')
+const ACCENT = new THREE.Color('#00ff94')
+const DANGER = new THREE.Color('#ff4d3d')
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
 const smoothstep = (a, b, v) => {

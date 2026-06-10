@@ -49,6 +49,7 @@
 }
 .story__rail-dot.is-active {
   background: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 255, 148, 0.6);
 }
 
 .story__rail-label {
@@ -80,7 +81,7 @@
 
 .story__statement {
   font-size: var(--fs-statement);
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.12;
 }
@@ -102,7 +103,7 @@
 
 .story__counter {
   font-size: var(--fs-stat);
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--danger);

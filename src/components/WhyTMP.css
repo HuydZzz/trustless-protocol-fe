@@ -21,7 +21,7 @@
 
 .audit__title {
   font-size: var(--fs-h2);
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -79,7 +79,7 @@
 
 .audit__criterion {
   font-size: clamp(28px, 3.4vw, 48px);
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: -0.02em;
   display: flex;
   align-items: baseline;
@@ -97,18 +97,16 @@
   gap: clamp(24px, 4vw, 80px);
 }
 
-/* matte obsidian cards — elevation via tone shift, no shadows */
+/* flat dark cards — no glass */
 .audit__cell {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: clamp(20px, 2.6vw, 32px);
-  border: 1px solid var(--border-structural);
-  border-radius: var(--radius-card);
-  background: rgba(24, 24, 24, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: clamp(18px, 2vw, 26px);
+  background: rgba(14, 19, 17, 0.85);
   overflow: hidden;
 }
 
@@ -117,7 +115,7 @@
 }
 
 .audit__cell--tmp {
-  border-color: rgba(255, 67, 0, 0.45);
+  border-color: rgba(0, 255, 148, 0.25);
 }
 
 .diagram {
