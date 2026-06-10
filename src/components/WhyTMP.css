@@ -27,7 +27,15 @@
   display: grid;
   grid-template-columns: minmax(110px, 0.45fr) 1fr 1fr;
   gap: clamp(16px, 2.4vw, 40px);
+}
+
+.audit__cols {
   align-items: start;
+}
+
+/* both cards in a row stretch to the same height */
+.audit__row {
+  align-items: stretch;
 }
 
 .audit__cols {
