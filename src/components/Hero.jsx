@@ -26,9 +26,9 @@ export default function Hero() {
             { yPercent: 0, duration: 1.1, stagger: 0.09, ease: 'power4.out' },
           )
           .fromTo(
-            '.hero__tagline',
+            '.hero__aside',
             { autoAlpha: 0, y: 24 },
-            { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' },
+            { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' },
             0.35,
           )
           .fromTo(
@@ -94,21 +94,17 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="hero__tagline">
-            The HTTPS
-            <br />
-            of
-            <br />
-            blockchains.
-          </p>
+          <aside className="hero__aside">
+            <p className="hero__tagline">{HERO.tagline}.</p>
+            <p className="hero__powered mono">
+              <span className="dot dot--pulse" /> {HERO.poweredBy}
+            </p>
+          </aside>
         </div>
 
         <div className="hero__rail">
           <span className="hero__rail-line draw-line" />
           <div className="hero__rail-content">
-            <p className="hero__powered mono">
-              <span className="dot dot--pulse" /> {HERO.poweredBy}
-            </p>
             <span className="hero__scroll mono">
               Scroll <span className="hero__scroll-bar" />
             </span>
