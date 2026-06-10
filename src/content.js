@@ -15,7 +15,7 @@ export const STORY = [
   {
     id: 'story-2',
     text: 'The middleware infrastructures (a.k.a bridges, oracles,...) that help connect to blockchains are',
-    emphasis: ['Expensive', 'No Where Near As Secure'],
+    emphasis: ['Expensive', 'Nowhere Near As Secure'],
     suffix: 'as the blockchains they connect to.',
     stat: { value: '$3B', label: 'They are responsible for $3B hacked' },
   },
@@ -99,7 +99,7 @@ export const USECASES = {
     },
     {
       title: 'On-chain DID',
-      detail: 'DID registered on chain',
+      detail: 'DID registered on-chain',
     },
   ],
 }
