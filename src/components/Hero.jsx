@@ -94,7 +94,13 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="hero__tagline">{HERO.tagline}.</p>
+          <p className="hero__tagline">
+            The HTTPS
+            <br />
+            of
+            <br />
+            blockchains.
+          </p>
         </div>
 
         <div className="hero__rail">
