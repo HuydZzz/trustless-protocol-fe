@@ -186,7 +186,9 @@ export default function Footer() {
       </div>
 
       <div className="footer__wordmark-wrap" aria-hidden="true">
-        <p className="footer__wordmark">TRUSTLESS</p>
+        <p className="footer__wordmark">
+          trust<span className="slash">/</span>less
+        </p>
       </div>
     </footer>
   )

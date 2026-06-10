@@ -142,7 +142,7 @@
 }
 
 .footer__wordmark .slash {
-  color: rgba(0, 255, 148, 0.35);
+  color: rgba(0, 255, 148, 0.45);
 }
 
 @media (max-width: 900px) {

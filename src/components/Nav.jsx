@@ -48,7 +48,7 @@ export default function Nav() {
   return (
     <header ref={rootRef} className="nav">
       <a href="#top" className="nav__logo" onClick={(e) => goTo(e, '#hero')}>
-        TRUSTLESS
+        trust<span className="slash">/</span>less
       </a>
       <nav className="nav__links">
         {LINKS.map((l) => (
