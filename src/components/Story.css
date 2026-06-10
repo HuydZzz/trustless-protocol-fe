@@ -95,32 +95,6 @@
   color: var(--accent);
 }
 
-.story__incidents {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 36px;
-}
-
-.story__incidents li {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-3);
-}
-
-.story__incident-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--danger);
-  opacity: 0.7;
-}
-
-.story__incident-loss {
-  color: var(--text-2);
-}
-
 .story__sub {
   color: var(--text-2);
   max-width: 620px;

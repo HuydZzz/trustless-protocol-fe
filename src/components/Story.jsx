@@ -8,13 +8,6 @@ import './Story.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
 
-const INCIDENTS = [
-  { name: 'Ronin Bridge', loss: '$624M' },
-  { name: 'Poly Network', loss: '$611M' },
-  { name: 'BNB Bridge', loss: '$570M' },
-  { name: 'Wormhole', loss: '$326M' },
-]
-
 const BEAT_LABELS = ['The problem', 'The middlemen', 'The solution']
 
 export default function Story() {
@@ -182,14 +175,6 @@ export default function Story() {
               <em>No Where Near As Secure</em> as the blockchains they connect to.
               They are responsible for <em>3B</em> hacked
             </h2>
-            <ul className="story__incidents story__extra" aria-label="Bridge exploits">
-              {INCIDENTS.map((inc) => (
-                <li key={inc.name} className="mono">
-                  <span className="story__incident-dot" />
-                  {inc.name} <span className="story__incident-loss">{inc.loss}</span>
-                </li>
-              ))}
-            </ul>
           </article>
 
           {/* Beat C */}
