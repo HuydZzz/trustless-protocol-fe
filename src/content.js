@@ -34,12 +34,12 @@ export const COMPARISON = {
       tmp: {
         verdict: 'Strong',
         detail:
-          'TMP uses the source blockchain consensus to verify its own data, achieving the highest level of security with no trust assumption',
+          "TMP uses the source blockchain's consensus to verify its own data, achieving the highest level of security with no trust assumptions",
       },
       existing: {
         verdict: 'Weak',
         detail:
-          'Rely on third party infrastructure for attestation of data, exposed to various attack vectors',
+          'Relies on third-party infrastructure for attestation of data, exposed to various attack vectors',
       },
     },
     {
@@ -51,18 +51,18 @@ export const COMPARISON = {
       existing: {
         verdict: 'Very expensive',
         detail:
-          'Complex multi-node infrastructures requires high cost for both integration and operation',
+          'Complex multi-node infrastructures require high costs for both integration and operation',
       },
     },
     {
       label: 'Use cases',
       tmp: {
         verdict: 'Flexible',
-        detail: 'Support all types blockchain data as well as all types of integrations',
+        detail: 'Supports all types of blockchain data as well as all types of integrations',
       },
       existing: {
         verdict: 'Fixed and limited',
-        detail: 'Only supports predefined data type for cross-chain bridge only',
+        detail: 'Only supports predefined data types for cross-chain bridges',
       },
     },
   ],

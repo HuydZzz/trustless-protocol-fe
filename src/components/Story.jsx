@@ -170,7 +170,7 @@ export default function Story() {
           {/* Beat B */}
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
-              The middleware infrastructures (a.k.a bridges, oracles,&hellip;) that
+              The middleware infrastructures (a.k.a. bridges, oracles,&hellip;) that
               help connect to blockchains are <em>Expensive</em> and{' '}
               <em>No Where Near As Secure</em> as the blockchains they connect to.
               They are responsible for <em>3B</em> hacked
