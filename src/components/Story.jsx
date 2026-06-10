@@ -173,8 +173,15 @@ export default function Story() {
               The middleware infrastructures (a.k.a. bridges, oracles,&hellip;) that
               help connect to blockchains are <em>Expensive</em> and{' '}
               <em>Nowhere Near As Secure</em> as the blockchains they connect to.
-              They are responsible for <em>3B</em> hacked
             </h2>
+            <div className="story__stat story__extra">
+              <span className="story__counter" aria-label="3 billion dollars">
+                $3B
+              </span>
+              <span className="story__stat-caption mono">
+                They are responsible for $3B hacked
+              </span>
+            </div>
           </article>
 
           {/* Beat C */}
