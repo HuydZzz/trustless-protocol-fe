@@ -82,7 +82,7 @@ export default function WhyTMP() {
         <div className="audit__cols mono" aria-hidden="true">
           <span />
           <span className="audit__col-label audit__col-label--tmp">
-            TMP <span className="dot dot--pulse" />
+            Trustless Messaging Protocol <span className="dot dot--pulse" />
           </span>
           <span className="audit__col-label">Existing solution</span>
         </div>

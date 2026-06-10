@@ -8,11 +8,12 @@
 }
 
 .audit__title {
-  font-size: var(--fs-h2);
+  /* sized so the full heading always stays on one line */
+  font-size: clamp(20px, 4.5vw, 64px);
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.05;
-  max-width: 900px;
+  white-space: nowrap;
 }
 
 /* compact comparison table — all three criteria visible, no pinned scroll */
@@ -132,7 +133,7 @@
   }
   /* show column identity inside the cards on mobile */
   .audit__cell--tmp::after {
-    content: 'TMP';
+    content: 'TRUSTLESS MESSAGING PROTOCOL';
     position: absolute;
     top: 16px;
     right: 16px;
