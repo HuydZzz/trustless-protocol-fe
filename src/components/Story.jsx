@@ -180,15 +180,8 @@ export default function Story() {
               The middleware infrastructures (a.k.a bridges, oracles,&hellip;) that
               help connect to blockchains are <em>Expensive</em> and{' '}
               <em>No Where Near As Secure</em> as the blockchains they connect to.
+              They are responsible for <em>3B</em> hacked
             </h2>
-            <div className="story__stat story__extra">
-              <span className="story__counter" aria-label="3 billion dollars">
-                $3B
-              </span>
-              <span className="story__stat-caption mono">
-                They are responsible for $3B hacked
-              </span>
-            </div>
             <ul className="story__incidents story__extra" aria-label="Bridge exploits">
               {INCIDENTS.map((inc) => (
                 <li key={inc.name} className="mono">
