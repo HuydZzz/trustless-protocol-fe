@@ -180,8 +180,7 @@ export default function Story() {
           {/* Beat C */}
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
-              Trustless Messaging Protocol is the solution. With Trustless Messaging
-              Protocol, blockchains can talk{' '}
+              TMP is the solution. With TMP, blockchains can talk{' '}
               <span className="story__accent">by themselves</span>. Your on-chain
               data will be transportable, secured by its own source blockchain.
             </h2>

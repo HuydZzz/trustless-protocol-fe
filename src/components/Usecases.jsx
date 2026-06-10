@@ -3,20 +3,19 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { USECASES } from '../content'
-import {
-  IconOracle,
-  IconCex,
-  IconBridge,
-  IconX402,
-  IconUI,
-  IconPayment,
-  IconDID,
-} from './usecaseIcons'
 import './Usecases.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-const ICONS = [IconOracle, IconCex, IconBridge, IconX402, IconUI, IconPayment, IconDID]
+const ICONS = [
+  '/usecases/oracle.png',
+  '/usecases/cex-deposit-handler.png',
+  '/usecases/cross-chain-bridge.png',
+  '/usecases/x402-confirmation-layer.png',
+  '/usecases/trustless-ui.png',
+  '/usecases/payment-app-handler.png',
+  '/usecases/on-chain-did.png',
+]
 
 export default function Usecases() {
   const rootRef = useRef(null)
@@ -134,14 +133,13 @@ export default function Usecases() {
         <div className="uc__viewport">
           <div className="uc__track">
             {USECASES.cards.map((c, i) => {
-              const Icon = ICONS[i]
               return (
                 <article className="uc__card" key={c.title}>
                   <div className="uc__card-top mono">
                     <span>UC/0{i + 1}</span>
                     <span className="uc__card-tag">Generic data integration</span>
                   </div>
-                  <Icon />
+                  <img className="uc-icon" src={ICONS[i]} alt="" loading="lazy" />
                   <div className="uc__card-bottom">
                     <h3 className="uc__card-title">{c.title}</h3>
                     <p className="uc__card-detail">{c.detail}</p>
