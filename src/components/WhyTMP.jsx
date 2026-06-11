@@ -26,6 +26,40 @@ export default function WhyTMP() {
         },
       )
 
+      // rest point: entering the section downward magnetizes the page to its top
+      if (
+        window.matchMedia('(min-width: 801px) and (prefers-reduced-motion: no-preference)')
+          .matches
+      ) {
+        let magnetized = false
+        ScrollTrigger.create({
+          trigger: rootRef.current,
+          start: 'top 75%',
+          end: 'bottom 25%',
+          onEnter: () => {
+            if (magnetized) return
+            magnetized = true
+            const target = rootRef.current.getBoundingClientRect().top + window.scrollY
+            const lenis = window.__lenis
+            if (lenis) {
+              lenis.scrollTo(target, {
+                duration: 0.8,
+                lock: true,
+                easing: (t) => 1 - Math.pow(1 - t, 3),
+              })
+            } else {
+              window.scrollTo({ top: target, behavior: 'smooth' })
+            }
+          },
+          onLeave: () => {
+            magnetized = false
+          },
+          onLeaveBack: () => {
+            magnetized = false
+          },
+        })
+      }
+
       gsap.utils.toArray('.audit__row').forEach((row, i) => {
         ScrollTrigger.create({
           trigger: row,

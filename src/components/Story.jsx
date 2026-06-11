@@ -121,8 +121,13 @@ export default function Story() {
             obs.disable()
             lenis?.start()
             if (!stRef) return
-            const target = dir > 0 ? stRef.end + 4 : stRef.start - 4
-            if (lenis) lenis.scrollTo(target, { duration: 0.7, easing: ease })
+            // downward: glide all the way to the next section (the story stage
+            // occupies the section's last viewport, so end+4 would strand the
+            // user a full screen short of Why TMP)
+            const sec = rootRef.current
+            const secTop = sec.getBoundingClientRect().top + window.scrollY
+            const target = dir > 0 ? secTop + sec.offsetHeight : stRef.start - 4
+            if (lenis) lenis.scrollTo(target, { duration: 0.9, easing: ease })
             else window.scrollTo({ top: target, behavior: 'smooth' })
           }
 

@@ -80,7 +80,8 @@ export default function Hero() {
               gliding = false
             },
             onUpdate: (self) => {
-              if (gliding || self.direction <= 0 || self.progress < 0.03) return
+              if (!self.isActive || gliding || self.direction <= 0) return
+              if (self.progress < 0.03 || self.progress >= 1) return
               const story = document.querySelector('#story')
               if (!story) return
               gliding = true
