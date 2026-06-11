@@ -361,10 +361,12 @@ export default function Story() {
           {/* Beat B */}
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
-              The middleware connecting blockchains is{' '}
-              <em className="hl hl--danger">Expensive</em> and{' '}
-              <em className="hl hl--danger">Nowhere Near As Secure</em> as the chains
-              themselves.
+              <span className="story__line-dim">
+                The middleware connecting blockchains is{' '}
+                <em className="hl hl--danger">Expensive</em> and{' '}
+                <em className="hl hl--danger">Nowhere Near As Secure</em> as the
+                chains themselves.
+              </span>
             </h2>
             <div className="story__stat story__extra">
               <span className="story__stat-lead">They are responsible for</span>
@@ -378,7 +380,7 @@ export default function Story() {
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
               <span className="hl hl--accent">TMP is the solution.</span> Blockchains
-              can talk <span className="story__accent hl hl--accent">by themselves</span>.
+              can talk <span className="hl hl--accent">by themselves</span>.
             </h2>
             <p className="story__dim story__extra">
               Your on-chain data becomes transportable, secured by its own source
