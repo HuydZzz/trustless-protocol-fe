@@ -45,7 +45,7 @@
 .uc__track {
   display: flex;
   width: max-content;
-  animation: ucMarquee 42s linear infinite;
+  animation: ucMarquee 34s linear infinite;
   will-change: transform;
 }
 
@@ -87,7 +87,7 @@
 
 /* sparkle PNGs used as alpha masks so the fill follows var(--accent) */
 .uc-icon {
-  width: clamp(155px, 15vw, 230px);
+  width: clamp(175px, 17vw, 260px);
   aspect-ratio: 1;
   align-self: center;
   margin-top: clamp(16px, 3vh, 32px);
@@ -168,7 +168,7 @@
     height: 440px;
   }
   .uc__track {
-    animation-duration: 32s;
+    animation-duration: 25s;
   }
 }
 
