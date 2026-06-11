@@ -368,9 +368,9 @@ export default function Story() {
               <span className="story__stat-lead">They are responsible for</span>
               <span
                 className="story__counter hl hl--danger"
-                aria-label="around 3 billion dollars hacked"
+                aria-label="over 3 billion dollars hacked"
               >
-                ~$3B hacked
+                $3B+ hacked
               </span>
             </div>
           </article>
