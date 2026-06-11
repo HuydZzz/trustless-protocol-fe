@@ -4,12 +4,9 @@ import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
 import { COMPARISON } from '../content'
-import { ArtSecurity, ArtCost, ArtUsecases } from './auditArt'
 import './WhyTMP.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrambleTextPlugin)
-
-const ART = [ArtSecurity, ArtCost, ArtUsecases]
 
 export default function WhyTMP() {
   const rootRef = useRef(null)
@@ -47,29 +44,6 @@ export default function WhyTMP() {
               scrambleText: { text: verdict.dataset.text, chars: '01/<>#', speed: 1 },
               ease: 'none',
             })
-            const strokes = row.querySelectorAll('.audit__art-svg [stroke]:not(.d-dash)')
-            gsap.fromTo(
-              strokes,
-              { strokeDasharray: 1, strokeDashoffset: 1 },
-              { strokeDashoffset: 0, duration: 1.1, delay: 0.2, stagger: 0.05, ease: 'power2.inOut' },
-            )
-            const dashes = row.querySelectorAll('.audit__art-svg .d-dash')
-            if (dashes.length) {
-              gsap.fromTo(dashes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, delay: 0.6 })
-            }
-            const solids = row.querySelectorAll('.audit__art-svg .d-solid')
-            gsap.fromTo(
-              solids,
-              { autoAlpha: 0, scale: 0.4, transformOrigin: '50% 50%' },
-              {
-                autoAlpha: 1,
-                scale: 1,
-                duration: 0.7,
-                delay: 0.5,
-                stagger: 0.05,
-                ease: 'back.out(1.7)',
-              },
-            )
           },
         })
       })
@@ -90,30 +64,23 @@ export default function WhyTMP() {
             Trustless Messaging Protocol <span className="dot dot--pulse" />
           </span>
           <span className="audit__col-label">Existing solution</span>
-          <span />
         </div>
 
-        {COMPARISON.rows.map((row, i) => {
-          const Art = ART[i]
-          return (
-            <div className="audit__row" key={row.label}>
-              <h3 className="audit__criterion">{row.label}</h3>
-              <div className="audit__cell audit__cell--tmp">
-                <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
-                  {row.tmp.verdict}
-                </p>
-                <p className="audit__detail">{row.tmp.detail}</p>
-              </div>
-              <div className="audit__cell audit__cell--existing">
-                <p className="audit__verdict">{row.existing.verdict}</p>
-                <p className="audit__detail">{row.existing.detail}</p>
-              </div>
-              <div className="audit__art" aria-hidden="true">
-                <Art />
-              </div>
+        {COMPARISON.rows.map((row) => (
+          <div className="audit__row" key={row.label}>
+            <h3 className="audit__criterion">{row.label}</h3>
+            <div className="audit__cell audit__cell--tmp">
+              <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
+                {row.tmp.verdict}
+              </p>
+              <p className="audit__detail">{row.tmp.detail}</p>
             </div>
-          )
-        })}
+            <div className="audit__cell audit__cell--existing">
+              <p className="audit__verdict">{row.existing.verdict}</p>
+              <p className="audit__detail">{row.existing.detail}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )
