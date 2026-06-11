@@ -3,3 +3,9 @@ dist
 shots
 .DS_Store
 .vercel
+
+# local source material — not for the public repo
+Image/
+Hinh Why TMP/
+Web.pdf
+.DS_Store
