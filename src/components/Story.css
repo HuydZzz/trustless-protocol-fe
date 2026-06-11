@@ -147,6 +147,9 @@
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--text-1);
+  /* shrink to the text so the highlight sweep fits the words exactly */
+  align-self: flex-start;
+  width: fit-content;
 }
 
 .story__sub {
