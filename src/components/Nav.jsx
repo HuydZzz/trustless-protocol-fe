@@ -41,6 +41,7 @@ export default function Nav() {
   const goTo = (e, href) => {
     e.preventDefault()
     const lenis = window.__lenis
+    window.__markAutoScroll?.(1.6)
     if (lenis) lenis.scrollTo(href, { duration: 1.6 })
     else document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }

@@ -84,9 +84,12 @@ export default function Hero() {
             onUpdate: (self) => {
               if (!self.isActive || gliding || self.direction <= 0) return
               if (self.progress < 0.03 || self.progress >= 1) return
+              // never hijack programmatic scrolls (anchor links, glides)
+              if (Date.now() < (window.__autoScrollUntil || 0)) return
               const story = document.querySelector('#story')
               if (!story) return
               gliding = true
+              window.__markAutoScroll?.(0.9)
               // land on the story's first beat snap point (5% into the pin)
               // so the stepped navigation engages immediately
               const storyTop = story.getBoundingClientRect().top + window.scrollY

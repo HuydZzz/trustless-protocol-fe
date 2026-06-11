@@ -93,6 +93,7 @@ export default function Story() {
           const glideTo = (i, dur = 0.8) => {
             if (!stRef) return
             animating = true
+            window.__markAutoScroll?.(dur)
             const target = stRef.start + SNAPS[i] * (stRef.end - stRef.start)
             const lenis = window.__lenis
             if (lenis) {
@@ -127,6 +128,7 @@ export default function Story() {
             const sec = rootRef.current
             const secTop = sec.getBoundingClientRect().top + window.scrollY
             const target = dir > 0 ? secTop + sec.offsetHeight : stRef.start - 4
+            window.__markAutoScroll?.(0.9)
             if (lenis) lenis.scrollTo(target, { duration: 0.9, easing: ease })
             else window.scrollTo({ top: target, behavior: 'smooth' })
           }
@@ -151,6 +153,23 @@ export default function Story() {
             onUp: () => step(-1), // wheel/scroll up → previous beat
           })
           obs.disable()
+
+          let engaged = false
+          let engageTimer
+          const engage = (self) => {
+            engaged = true
+            const idx = SNAPS.reduce(
+              (best, s, i) =>
+                Math.abs(s - self.progress) < Math.abs(SNAPS[best] - self.progress)
+                  ? i
+                  : best,
+              0,
+            )
+            window.__lenis?.stop()
+            obs.enable()
+            glideTo(idx, 0.5)
+            showBeat(idx, idx !== current)
+          }
 
           // beat A is on stage before the pin starts — reveal as the section
           // scrolls in. MUST run before the pin trigger is created: on a reload
@@ -180,18 +199,21 @@ export default function Story() {
             onToggle: (self) => {
               stRef = self
               if (self.isActive) {
-                const idx = SNAPS.reduce(
-                  (best, s, i) =>
-                    Math.abs(s - self.progress) < Math.abs(SNAPS[best] - self.progress)
-                      ? i
-                      : best,
-                  0,
-                )
-                window.__lenis?.stop()
-                obs.enable()
-                glideTo(idx, 0.5)
-                showBeat(idx, idx !== current)
+                // a programmatic scroll (glide/anchor jump) may be passing
+                // through — defer locking until it finishes
+                const wait = (window.__autoScrollUntil || 0) - Date.now()
+                if (wait > 0) {
+                  engaged = false
+                  clearTimeout(engageTimer)
+                  engageTimer = setTimeout(() => {
+                    if (stRef?.isActive && !engaged) engage(stRef)
+                  }, wait + 50)
+                } else {
+                  engage(self)
+                }
               } else {
+                engaged = false
+                clearTimeout(engageTimer)
                 obs.disable()
                 window.__lenis?.start()
               }
@@ -199,6 +221,9 @@ export default function Story() {
             onUpdate: (self) => {
               stRef = self
               glState.story = self.progress * 3
+              if (self.isActive && !engaged && Date.now() >= (window.__autoScrollUntil || 0)) {
+                engage(self)
+              }
             },
             onLeave: () => {
               glState.story = 3
@@ -209,6 +234,7 @@ export default function Story() {
           })
 
           return () => {
+            clearTimeout(engageTimer)
             beatTl?.kill()
             obs.kill()
             window.__lenis?.start()

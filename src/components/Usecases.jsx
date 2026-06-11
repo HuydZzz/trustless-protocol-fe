@@ -49,6 +49,39 @@ export default function Usecases() {
       mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
         const getDistance = () => track.scrollWidth - window.innerWidth
 
+        // rest point: hand-scrolling into the section magnetizes to its top,
+        // where the horizontal rail pin engages immediately
+        let magnetized = false
+        ScrollTrigger.create({
+          trigger: rootRef.current,
+          start: 'top 75%',
+          end: 'bottom 25%',
+          onLeave: () => {
+            magnetized = false
+          },
+          onLeaveBack: () => {
+            magnetized = false
+          },
+          onUpdate: (self) => {
+            if (magnetized || !self.isActive) return
+            if (self.direction <= 0 || self.progress > 0.35) return
+            if (Date.now() < (window.__autoScrollUntil || 0)) return
+            magnetized = true
+            window.__markAutoScroll?.(0.8)
+            const target = rootRef.current.getBoundingClientRect().top + window.scrollY
+            const lenis = window.__lenis
+            if (lenis) {
+              lenis.scrollTo(target, {
+                duration: 0.8,
+                lock: true,
+                easing: (t) => 1 - Math.pow(1 - t, 3),
+              })
+            } else {
+              window.scrollTo({ top: target, behavior: 'smooth' })
+            }
+          },
+        })
+
         const tween = gsap.to(track, {
           x: () => -getDistance(),
           ease: 'none',

@@ -18,18 +18,9 @@ const COLUMNS = [
     ],
   },
   {
-    title: 'Resources',
-    links: [
-      { label: 'Whitepaper', href: '#' },
-      { label: 'Documentation', href: '#' },
-      { label: 'GitHub', href: '#' },
-    ],
-  },
-  {
     title: 'Socials',
     links: [
       { label: 'X / Twitter', href: '#' },
-      { label: 'Discord', href: '#' },
       { label: 'Telegram', href: '#' },
     ],
   },
@@ -165,6 +156,7 @@ export default function Footer() {
                       l.href.startsWith('#') && l.href !== '#'
                         ? (e) => {
                             e.preventDefault()
+                            window.__markAutoScroll?.(1.6)
                             window.__lenis?.scrollTo(l.href, { duration: 1.6 })
                           }
                         : undefined

@@ -36,9 +36,19 @@ export default function WhyTMP() {
           trigger: rootRef.current,
           start: 'top 75%',
           end: 'bottom 25%',
-          onEnter: () => {
-            if (magnetized) return
+          onLeave: () => {
+            magnetized = false
+          },
+          onLeaveBack: () => {
+            magnetized = false
+          },
+          onUpdate: (self) => {
+            if (magnetized || !self.isActive) return
+            if (self.direction <= 0 || self.progress > 0.35) return
+            // ignore programmatic scrolls (anchor jumps, glides) passing through
+            if (Date.now() < (window.__autoScrollUntil || 0)) return
             magnetized = true
+            window.__markAutoScroll?.(0.8)
             const target = rootRef.current.getBoundingClientRect().top + window.scrollY
             const lenis = window.__lenis
             if (lenis) {
@@ -50,12 +60,6 @@ export default function WhyTMP() {
             } else {
               window.scrollTo({ top: target, behavior: 'smooth' })
             }
-          },
-          onLeave: () => {
-            magnetized = false
-          },
-          onLeaveBack: () => {
-            magnetized = false
           },
         })
       }

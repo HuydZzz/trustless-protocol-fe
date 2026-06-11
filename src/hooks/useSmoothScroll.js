@@ -15,6 +15,13 @@ export default function useSmoothScroll() {
     })
 
     lenis.on('scroll', ScrollTrigger.update)
+
+    // call before any programmatic scroll so section magnets / glides know to
+    // stand down (lenis routes USER wheel through scrollTo too, so this must
+    // be explicit at our own call sites rather than a scrollTo wrapper)
+    window.__markAutoScroll = (sec = 1) => {
+      window.__autoScrollUntil = Date.now() + sec * 1000 + 250
+    }
     window.__lenis = lenis
 
     const raf = (time) => {
