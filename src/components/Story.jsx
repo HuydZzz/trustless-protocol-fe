@@ -3,10 +3,11 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
+import { Observer } from 'gsap/Observer'
 import glState from '../gl/glState'
 import './Story.css'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, Observer)
 
 const BEAT_LABELS = ['The problem', 'The middlemen', 'The solution']
 
@@ -31,35 +32,70 @@ export default function Story() {
             }),
           )
 
-          // one flick advances one beat: when scrolling pauses inside the pin,
-          // glide to the next beat in the scroll direction via Lenis
-          const SNAPS = [0.1, 0.5, 0.92]
-          const SNAP_TOL = 0.02
-          let snapTimer
-          const snapToBeat = (self) => {
-            clearTimeout(snapTimer)
-            if (!self.isActive) return
-            snapTimer = setTimeout(() => {
-              const p = self.progress
-              if (p <= 0.001 || p >= 0.999) return
-              if (SNAPS.some((s) => Math.abs(s - p) < SNAP_TOL)) return
-              const candidates =
-                self.direction > 0
-                  ? SNAPS.filter((s) => s > p)
-                  : SNAPS.filter((s) => s < p).reverse()
-              if (!candidates.length) return
-              const target = self.start + candidates[0] * (self.end - self.start)
-              const lenis = window.__lenis
-              if (lenis) {
-                lenis.scrollTo(target, {
-                  duration: 1,
-                  easing: (t) => 1 - Math.pow(1 - t, 3),
-                })
-              } else {
-                window.scrollTo({ top: target, behavior: 'smooth' })
-              }
-            }, 130)
+          // stepped navigation: while the story is pinned, page scroll is locked
+          // and each wheel/touch gesture moves exactly one beat
+          const SNAPS = [0.05, 0.5, 0.95]
+          const ease = (t) => 1 - Math.pow(1 - t, 3)
+          let stRef = null
+          let beatIdx = 0
+          let animating = false
+
+          const scrollToBeat = (i, dur = 0.85) => {
+            if (!stRef) return
+            beatIdx = i
+            animating = true
+            const target = stRef.start + SNAPS[i] * (stRef.end - stRef.start)
+            const lenis = window.__lenis
+            if (lenis) {
+              lenis.scrollTo(target, {
+                duration: dur,
+                force: true,
+                lock: true,
+                easing: ease,
+                onComplete: () => {
+                  // short cooldown so trackpad momentum can't double-step
+                  setTimeout(() => {
+                    animating = false
+                  }, 200)
+                },
+              })
+            } else {
+              window.scrollTo({ top: target, behavior: 'smooth' })
+              setTimeout(() => {
+                animating = false
+              }, dur * 1000)
+            }
           }
+
+          const exitPin = (dir) => {
+            const lenis = window.__lenis
+            obs.disable()
+            lenis?.start()
+            if (!stRef) return
+            const target = dir > 0 ? stRef.end + 4 : stRef.start - 4
+            if (lenis) lenis.scrollTo(target, { duration: 0.7, easing: ease })
+            else window.scrollTo({ top: target, behavior: 'smooth' })
+          }
+
+          const step = (dir) => {
+            if (animating) return
+            const next = beatIdx + dir
+            if (next < 0 || next > 2) {
+              exitPin(dir)
+              return
+            }
+            scrollToBeat(next)
+          }
+
+          const obs = Observer.create({
+            target: window,
+            type: 'wheel,touch',
+            tolerance: 8,
+            preventDefault: false,
+            onDown: () => step(1), // wheel/scroll down → next beat
+            onUp: () => step(-1), // wheel/scroll up → previous beat
+          })
+          obs.disable()
 
           const tl = gsap.timeline({
             defaults: { ease: 'none' },
@@ -71,11 +107,29 @@ export default function Story() {
               pinSpacing: false,
               scrub: 0.6,
               refreshPriority: 3,
+              onToggle: (self) => {
+                stRef = self
+                if (self.isActive) {
+                  beatIdx = SNAPS.reduce(
+                    (best, s, i) =>
+                      Math.abs(s - self.progress) < Math.abs(SNAPS[best] - self.progress)
+                        ? i
+                        : best,
+                    0,
+                  )
+                  window.__lenis?.stop()
+                  obs.enable()
+                  scrollToBeat(beatIdx, 0.5)
+                } else {
+                  obs.disable()
+                  window.__lenis?.start()
+                }
+              },
               onUpdate: (self) => {
+                stRef = self
                 glState.story = self.progress * 3
                 const active = Math.min(2, Math.floor(self.progress * 3))
                 dots.forEach((d, i) => d.classList.toggle('is-active', i === active))
-                snapToBeat(self)
               },
               onLeave: () => {
                 glState.story = 3
@@ -138,7 +192,8 @@ export default function Story() {
           show(2, 0.68, null)
 
           return () => {
-            clearTimeout(snapTimer)
+            obs.kill()
+            window.__lenis?.start()
             splits.forEach((s) => s.revert())
           }
         })
