@@ -70,7 +70,7 @@
   align-items: center;
   gap: 10px;
   color: var(--accent);
-  border: 1px solid rgba(0, 255, 148, 0.25);
+  border: 1px solid rgba(62, 207, 142, 0.25);
   border-radius: 999px;
   padding: 12px 22px;
 }
@@ -142,7 +142,7 @@
 }
 
 .footer__wordmark .slash {
-  color: rgba(0, 255, 148, 0.45);
+  color: rgba(62, 207, 142, 0.45);
 }
 
 @media (max-width: 900px) {

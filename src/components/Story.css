@@ -49,7 +49,7 @@
 }
 .story__rail-dot.is-active {
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(0, 255, 148, 0.6);
+  box-shadow: 0 0 12px rgba(62, 207, 142, 0.6);
 }
 
 .story__rail-label {
