@@ -55,7 +55,7 @@ export default function Usecases() {
           scrollTrigger: {
             trigger: rootRef.current,
             start: 'top top',
-            end: () => `+=${getDistance() * 1.15}`,
+            end: () => `+=${getDistance() * 0.85}`,
             pin: '.uc__stage',
             scrub: 0.5,
             invalidateOnRefresh: true,
