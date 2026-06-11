@@ -5,7 +5,6 @@ import GLCanvas from './components/GLCanvas'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import ProofTicker from './components/ProofTicker'
 import Story from './components/Story'
 import WhyTMP from './components/WhyTMP'
 import Usecases from './components/Usecases'
@@ -29,7 +28,6 @@ export default function App() {
       <Nav />
       <main className="site">
         <Hero />
-        <ProofTicker />
         <Story />
         <WhyTMP />
         <Usecases />
