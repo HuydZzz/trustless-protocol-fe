@@ -1,6 +1,6 @@
 .story {
   position: relative;
-  height: 600vh; /* 3 beats × 200vh runway */
+  height: 300vh; /* 3 beats × 100vh — one scroll gesture per beat (snapped) */
 }
 
 .story__stage {

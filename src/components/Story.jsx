@@ -31,6 +31,36 @@ export default function Story() {
             }),
           )
 
+          // one flick advances one beat: when scrolling pauses inside the pin,
+          // glide to the next beat in the scroll direction via Lenis
+          const SNAPS = [0.1, 0.5, 0.92]
+          const SNAP_TOL = 0.02
+          let snapTimer
+          const snapToBeat = (self) => {
+            clearTimeout(snapTimer)
+            if (!self.isActive) return
+            snapTimer = setTimeout(() => {
+              const p = self.progress
+              if (p <= 0.001 || p >= 0.999) return
+              if (SNAPS.some((s) => Math.abs(s - p) < SNAP_TOL)) return
+              const candidates =
+                self.direction > 0
+                  ? SNAPS.filter((s) => s > p)
+                  : SNAPS.filter((s) => s < p).reverse()
+              if (!candidates.length) return
+              const target = self.start + candidates[0] * (self.end - self.start)
+              const lenis = window.__lenis
+              if (lenis) {
+                lenis.scrollTo(target, {
+                  duration: 1,
+                  easing: (t) => 1 - Math.pow(1 - t, 3),
+                })
+              } else {
+                window.scrollTo({ top: target, behavior: 'smooth' })
+              }
+            }, 130)
+          }
+
           const tl = gsap.timeline({
             defaults: { ease: 'none' },
             scrollTrigger: {
@@ -39,12 +69,13 @@ export default function Story() {
               end: 'bottom bottom',
               pin: '.story__stage',
               pinSpacing: false,
-              scrub: 0.4,
+              scrub: 0.6,
               refreshPriority: 3,
               onUpdate: (self) => {
                 glState.story = self.progress * 3
                 const active = Math.min(2, Math.floor(self.progress * 3))
                 dots.forEach((d, i) => d.classList.toggle('is-active', i === active))
+                snapToBeat(self)
               },
               onLeave: () => {
                 glState.story = 3
@@ -62,7 +93,7 @@ export default function Story() {
               tl.fromTo(
                 beat,
                 { autoAlpha: 0 },
-                { autoAlpha: 1, duration: 0.06, ease: 'power1.in' },
+                { autoAlpha: 1, duration: 0.08, ease: 'power1.in' },
                 at,
               )
               tl.fromTo(
@@ -82,7 +113,7 @@ export default function Story() {
               }
             }
             if (hold !== null) {
-              tl.to(beat, { autoAlpha: 0, y: -40, duration: 0.05, ease: 'power1.out' }, hold)
+              tl.to(beat, { autoAlpha: 0, y: -30, duration: 0.06, ease: 'power1.out' }, hold)
             }
           }
 
@@ -106,7 +137,10 @@ export default function Story() {
           show(1, 0.35, 0.62)
           show(2, 0.68, null)
 
-          return () => splits.forEach((s) => s.revert())
+          return () => {
+            clearTimeout(snapTimer)
+            splits.forEach((s) => s.revert())
+          }
         })
 
         // mobile / reduced motion: static beats, simple reveals, still feed the canvas
