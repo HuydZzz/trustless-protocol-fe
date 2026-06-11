@@ -361,12 +361,10 @@ export default function Story() {
           {/* Beat B */}
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
-              <span className="story__line-dim">
-                The middleware connecting blockchains is{' '}
-                <em className="hl hl--danger">Expensive</em> and{' '}
-                <em className="hl hl--danger">Nowhere Near As Secure</em> as the
-                chains themselves.
-              </span>
+              The middleware connecting blockchains is{' '}
+              <em className="hl hl--danger">Expensive</em> and{' '}
+              <em className="hl hl--danger">Nowhere Near As Secure</em> as the chains
+              themselves.
             </h2>
             <div className="story__stat story__extra">
               <span className="story__stat-lead">They are responsible for</span>
