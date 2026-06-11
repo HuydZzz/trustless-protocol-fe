@@ -80,10 +80,18 @@
   opacity: 0.6;
 }
 
+/* sparkle PNGs used as alpha masks so the fill follows var(--accent) */
 .uc-icon {
   width: clamp(120px, 12vw, 180px);
-  height: auto;
+  aspect-ratio: 1;
   align-self: center;
+  background: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
 }
 
 .uc__card-bottom {

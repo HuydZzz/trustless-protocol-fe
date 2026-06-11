@@ -139,7 +139,11 @@ export default function Usecases() {
                     <span>UC/0{i + 1}</span>
                     <span className="uc__card-tag">Generic data integration</span>
                   </div>
-                  <img className="uc-icon" src={ICONS[i]} alt="" loading="lazy" />
+                  <span
+                    className="uc-icon"
+                    style={{ maskImage: `url(${ICONS[i]})`, WebkitMaskImage: `url(${ICONS[i]})` }}
+                    aria-hidden="true"
+                  />
                   <div className="uc__card-bottom">
                     <h3 className="uc__card-title">{c.title}</h3>
                     <p className="uc__card-detail">{c.detail}</p>
