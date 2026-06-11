@@ -143,7 +143,7 @@ export default function Hero() {
               <span className="hero__word">Protocol</span>
             </span>
             <span className="hero__line">
-              <span className="hero__word hero__word--acronym">(TMP)</span>
+              <span className="hero__word hero__word--acronym mono">[TMP]</span>
             </span>
           </h1>
 
