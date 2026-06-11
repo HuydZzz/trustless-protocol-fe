@@ -11,18 +11,21 @@ base, one cipher-green accent, hairline-drawn layout, sans + mono typography (Ge
 - React 18 + Vite
 - Three.js — one persistent fullscreen canvas ("The Handshake": two point-cloud block towers
   exchanging ZK-sealed message packets; scene retunes per section via scroll state)
-- GSAP (ScrollTrigger, SplitText, ScrambleText) + Lenis smooth scroll
+- GSAP (ScrollTrigger, SplitText, ScrambleText, Observer) + Lenis smooth scroll
 
 ## Sections
 
-1. **Hero** — stacked display title with `/` slash motif, Three.js handshake scene, proof ticker
-2. **Story** (`TMP/01`) — 3 pinned scroll beats: problem → middlemen ($3B counter) → solution
-3. **Why TMP** (`TMP/02`) — pinned "audit bench": TMP vs existing solution across
-   Security / Cost / Usecases, with stroke-drawn comparison schematics
-4. **Usecases** (`TMP/03`) — pinned horizontal rail, 7 cards + synced strip menu,
-   CAD crosshair hover
-5. **Contact footer** (`TMP/04`) — email form, indexed columns, giant cropped wordmark,
-   green noise-shader flood
+1. **Hero** — stacked display title with `/` slash motif and `[TMP]` mono note; one downward
+   gesture glides straight into the story
+2. **Story** — 3 pinned beats with stepped navigation (one scroll gesture per beat),
+   marker-pen highlights, `$3B+` stat
+3. **Why TMP** — typographic comparison table (TMP vs existing solution across
+   Security / Cost / Use cases) with minimal hairline glyphs
+4. **Use cases** — self-running marquee of 8 cards (hover to pause), CAD crosshair overlay
+5. **Contact footer** — email form, link columns, giant wordmark, green noise-shader flood
+
+Scroll choreography: sections magnetize to rest points; programmatic scrolls (anchor links,
+glides) are flagged so the magnets only react to hand scrolling.
 
 ## Run
 
@@ -42,5 +45,3 @@ npm run preview &
 node scripts/smoke.mjs http://localhost:4173/
 # screenshots land in shots/, console errors are reported
 ```
-
-Content source: `Web.pdf` (copy is used verbatim).
