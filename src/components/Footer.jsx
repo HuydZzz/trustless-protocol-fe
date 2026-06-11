@@ -31,8 +31,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export default function Footer() {
   const rootRef = useRef(null)
   const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const valid = EMAIL_RE.test(email)
+  const sent = status === 'sent'
 
   useGSAP(
     (context, contextSafe) => {
@@ -104,9 +105,22 @@ export default function Footer() {
     { scope: rootRef },
   )
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    if (valid) setSent(true)
+    if (!valid || status === 'sending') return
+    setStatus('sending')
+    try {
+      const honeypot = e.target.elements.company?.value || ''
+      const r = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, company: honeypot }),
+      })
+      const data = await r.json().catch(() => ({}))
+      setStatus(r.ok && data.ok ? 'sent' : 'error')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -133,13 +147,29 @@ export default function Footer() {
               onChange={(e) => setEmail(e.target.value)}
               aria-label="Email address"
             />
+            {/* honeypot — hidden from humans, bots fill it in */}
+            <input
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-9999px', width: 1, height: 1 }}
+            />
             <span className="footer__paren" aria-hidden="true">
               )
             </span>
-            <button type="submit" className="btn btn--solid footer__submit" disabled={!valid}>
-              Continue
+            <button
+              type="submit"
+              className="btn btn--solid footer__submit"
+              disabled={!valid || status === 'sending'}
+            >
+              {status === 'sending' ? 'Sending…' : 'Continue'}
             </button>
           </form>
+        )}
+        {status === 'error' && (
+          <p className="footer__error mono">Something went wrong — please try again</p>
         )}
       </div>
 

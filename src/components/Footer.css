@@ -75,6 +75,11 @@
   padding: 12px 22px;
 }
 
+.footer__error {
+  margin-top: 14px;
+  color: var(--danger);
+}
+
 /* columns */
 .footer__cols {
   display: grid;
