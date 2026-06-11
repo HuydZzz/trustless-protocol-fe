@@ -8,6 +8,12 @@ import './WhyTMP.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrambleTextPlugin)
 
+const ICONS = [
+  ['/audit/security-tmp.png', '/audit/security-existing.png'],
+  ['/audit/cost-tmp.png', '/audit/cost-existing.png'],
+  ['/audit/usecases-tmp.png', '/audit/usecases-existing.png'],
+]
+
 export default function WhyTMP() {
   const rootRef = useRef(null)
 
@@ -44,6 +50,11 @@ export default function WhyTMP() {
               scrambleText: { text: verdict.dataset.text, chars: '01/<>#', speed: 1 },
               ease: 'none',
             })
+            gsap.fromTo(
+              row.querySelectorAll('.audit__icon'),
+              { autoAlpha: 0, scale: 0.5 },
+              { autoAlpha: 1, scale: 1, duration: 0.8, delay: 0.2, stagger: 0.1, ease: 'back.out(1.6)' },
+            )
           },
         })
       })
@@ -66,18 +77,24 @@ export default function WhyTMP() {
           <span className="audit__col-label">Existing solution</span>
         </div>
 
-        {COMPARISON.rows.map((row) => (
+        {COMPARISON.rows.map((row, i) => (
           <div className="audit__row" key={row.label}>
             <h3 className="audit__criterion">{row.label}</h3>
             <div className="audit__cell audit__cell--tmp">
-              <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
-                {row.tmp.verdict}
-              </p>
-              <p className="audit__detail">{row.tmp.detail}</p>
+              <img className="audit__icon" src={ICONS[i][0]} alt="" loading="lazy" />
+              <div className="audit__text">
+                <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
+                  {row.tmp.verdict}
+                </p>
+                <p className="audit__detail">{row.tmp.detail}</p>
+              </div>
             </div>
             <div className="audit__cell audit__cell--existing">
-              <p className="audit__verdict">{row.existing.verdict}</p>
-              <p className="audit__detail">{row.existing.detail}</p>
+              <img className="audit__icon" src={ICONS[i][1]} alt="" loading="lazy" />
+              <div className="audit__text">
+                <p className="audit__verdict">{row.existing.verdict}</p>
+                <p className="audit__detail">{row.existing.detail}</p>
+              </div>
             </div>
           </div>
         ))}
