@@ -138,15 +138,15 @@
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.12;
-  color: var(--text-1);
+  color: var(--text-3);
 }
 
 .story__counter {
   font-size: var(--fs-stat);
   font-weight: 300;
   letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--danger);
+  line-height: 1.1;
+  color: var(--text-1);
 }
 
 .story__sub {
