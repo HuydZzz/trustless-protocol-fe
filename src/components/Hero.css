@@ -42,6 +42,11 @@
   will-change: transform;
 }
 
+/* the acronym line under the title — same scale, quieter voice */
+.hero__word--acronym {
+  color: var(--text-3);
+}
+
 .hero__word .slash {
   color: var(--accent);
   font-weight: 300;

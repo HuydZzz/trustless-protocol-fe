@@ -69,7 +69,7 @@ export const COMPARISON = {
 export const USECASES = {
   heading: 'Use cases',
   sub: 'Generic data integration',
-  note: '*not just cross-chain bridge',
+  note: 'not just cross-chain bridge',
   cards: [
     {
       title: 'Oracle',

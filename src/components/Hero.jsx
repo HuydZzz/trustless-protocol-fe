@@ -130,7 +130,7 @@ export default function Hero() {
     <section ref={rootRef} id="hero" className="hero section-pad">
       <div className="hero__inner">
         <div className="hero__main">
-          <h1 className="hero__title" aria-label="Trustless Messaging Protocol">
+          <h1 className="hero__title" aria-label="Trustless Messaging Protocol (TMP)">
             <span className="hero__line">
               <span className="hero__word">
                 Trust<span className="slash">/</span>less
@@ -141,6 +141,9 @@ export default function Hero() {
             </span>
             <span className="hero__line">
               <span className="hero__word">Protocol</span>
+            </span>
+            <span className="hero__line">
+              <span className="hero__word hero__word--acronym">(TMP)</span>
             </span>
           </h1>
 
