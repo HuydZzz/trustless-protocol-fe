@@ -95,6 +95,21 @@
   color: var(--accent);
 }
 
+/* marker-pen highlight that sweeps in behind key phrases */
+.hl {
+  background-repeat: no-repeat;
+  background-position: 0 74%;
+  background-size: 0% 38%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hl--accent {
+  background-image: linear-gradient(rgba(62, 207, 142, 0.22), rgba(62, 207, 142, 0.22));
+}
+.hl--danger {
+  background-image: linear-gradient(rgba(229, 72, 77, 0.24), rgba(229, 72, 77, 0.24));
+}
+
 /* dimmed second voice under the statement */
 .story__dim {
   font-size: var(--fs-statement);

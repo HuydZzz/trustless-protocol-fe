@@ -50,10 +50,13 @@ export default function Story() {
             setDots(next)
             beatTl?.kill()
 
+            const highlights = nextEl.querySelectorAll('.hl')
+
             if (instant) {
               beats.forEach((b, k) => gsap.set(b, { autoAlpha: k === next ? 1 : 0, y: 0 }))
               gsap.set(lines, { yPercent: 0 })
               if (extras.length) gsap.set(extras, { autoAlpha: 1, y: 0 })
+              if (highlights.length) gsap.set(highlights, { backgroundSize: '100% 38%' })
               return
             }
 
@@ -61,6 +64,9 @@ export default function Story() {
             if (prev !== nextEl) {
               beatTl.to(prev, { autoAlpha: 0, y: -24, duration: 0.3, ease: 'power2.in' })
               beatTl.set(prev, { y: 0 })
+              // re-arm the old beat's highlights for its next visit
+              const prevHl = prev.querySelectorAll('.hl')
+              if (prevHl.length) beatTl.set(prevHl, { backgroundSize: '0% 38%' })
             }
             beatTl.fromTo(
               nextEl,
@@ -80,6 +86,19 @@ export default function Story() {
                 { autoAlpha: 0, y: 24 },
                 { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' },
                 0.55,
+              )
+            }
+            if (highlights.length) {
+              beatTl.fromTo(
+                highlights,
+                { backgroundSize: '0% 38%' },
+                {
+                  backgroundSize: '100% 38%',
+                  duration: 0.55,
+                  stagger: 0.2,
+                  ease: 'power2.out',
+                },
+                0.9,
               )
             }
           }
@@ -205,6 +224,18 @@ export default function Story() {
               scrollTrigger: { trigger: rootRef.current, start: 'top 70%' },
             },
           )
+          gsap.fromTo(
+            beats[0].querySelectorAll('.hl'),
+            { backgroundSize: '0% 38%' },
+            {
+              backgroundSize: '100% 38%',
+              duration: 0.55,
+              stagger: 0.2,
+              delay: 0.8,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: rootRef.current, start: 'top 70%' },
+            },
+          )
 
           /* ── pin + canvas state; no scrubbed content animation ── */
           ScrollTrigger.create({
@@ -318,17 +349,20 @@ export default function Story() {
           {/* Beat A */}
           <article className="story__beat">
             <h2 className="story__statement">
-              Blockchains are secure.
+              Blockchains are <span className="hl hl--accent">secure</span>.
               <br />
-              But they can&rsquo;t talk by themselves.
+              But they <span className="hl hl--danger">can&rsquo;t talk</span> by
+              themselves.
             </h2>
           </article>
 
           {/* Beat B */}
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
-              The middleware connecting blockchains is <em>Expensive</em> and{' '}
-              <em>Nowhere Near As Secure</em> as the chains themselves.
+              The middleware connecting blockchains is{' '}
+              <em className="hl hl--danger">Expensive</em> and{' '}
+              <em className="hl hl--danger">Nowhere Near As Secure</em> as the chains
+              themselves.
             </h2>
             <div className="story__stat story__extra">
               <span className="story__stat-lead">They are responsible for</span>
@@ -341,8 +375,8 @@ export default function Story() {
           {/* Beat C */}
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
-              TMP is the solution. Blockchains can talk{' '}
-              <span className="story__accent">by themselves</span>.
+              <span className="hl hl--accent">TMP is the solution.</span> Blockchains
+              can talk <span className="story__accent hl hl--accent">by themselves</span>.
             </h2>
             <p className="story__dim story__extra">
               Your on-chain data becomes transportable, secured by its own source
