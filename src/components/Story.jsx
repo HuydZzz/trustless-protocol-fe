@@ -383,7 +383,7 @@ export default function Story() {
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
               <span className="hl hl--accent">With TMP</span>, blockchains can talk
-              <br />
+              <br />{' '}
               <span className="hl hl--accent">by themselves</span>.
             </h2>
             <p className="story__dim story__extra">

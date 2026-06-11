@@ -124,6 +124,11 @@
 
 
 @media (max-width: 900px) {
+  /* heading: allow wrapping and match the other section titles' scale */
+  .audit__title {
+    white-space: normal;
+    font-size: clamp(30px, 8.5vw, 42px);
+  }
   .audit__cols {
     display: none;
   }
@@ -145,12 +150,17 @@
   .audit__cell-art {
     display: none;
   }
+  /* stack: mono label above the copy so every block aligns flush left */
   .audit__cell {
+    flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
-  /* column identity returns as mono labels above each block */
+  .audit__cell-text {
+    gap: 10px;
+  }
   .audit__cell--tmp::before {
-    content: 'TRUSTLESS MESSAGING PROTOCOL';
+    content: 'TMP';
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.08em;

@@ -118,6 +118,13 @@
   background-image: linear-gradient(rgba(229, 72, 77, 0.24), rgba(229, 72, 77, 0.24));
 }
 
+/* no GSAP sweep on mobile/reduced-motion — show the highlights statically */
+@media (max-width: 800px), (prefers-reduced-motion: reduce) {
+  .hl {
+    background-size: 100% 38%;
+  }
+}
+
 /* dimmed second voice under the statement */
 .story__dim {
   font-size: var(--fs-statement);
@@ -177,5 +184,9 @@
   .story__beat {
     visibility: visible;
     opacity: 1;
+  }
+  /* the desktop-only line break reads awkwardly at narrow widths */
+  .story__beat--solution br {
+    display: none;
   }
 }
