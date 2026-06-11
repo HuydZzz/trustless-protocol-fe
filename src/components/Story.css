@@ -126,9 +126,6 @@
   line-height: 1.12;
   color: var(--text-3);
 }
-.story__dim .hl {
-  color: var(--text-1);
-}
 
 .story__stat {
   display: flex;
