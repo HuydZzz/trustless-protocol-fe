@@ -41,8 +41,6 @@ const SecurityExisting = () => (
     />
     <line x1="100" y1="53" x2="100" y2="63" stroke={DANGER} strokeWidth="2.2" strokeLinecap="round" />
     <circle cx="100" cy="68.5" r="1.6" fill={DANGER} />
-    <line x1="128" y1="22" x2="111" y2="44" stroke={DANGER} {...stroke} />
-    <path d="M111.5 36.5 L111 44 L117.5 41" stroke={DANGER} {...stroke} />
   </svg>
 )
 
