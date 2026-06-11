@@ -103,6 +103,9 @@ export default function Hero() {
                   easing: (t) => 1 - Math.pow(1 - t, 3),
                   onComplete: () => {
                     gliding = false
+                    // glide done — clear the auto flag so the story engages
+                    // immediately instead of waiting out the safety buffer
+                    window.__autoScrollUntil = 0
                   },
                 })
               } else {

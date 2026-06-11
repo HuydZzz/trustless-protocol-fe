@@ -90,11 +90,17 @@ export default function Story() {
           let stRef = null
           let animating = false
 
-          const glideTo = (i, dur = 0.8) => {
+          const glideTo = (i, dur = 0.8, cooldown = 120) => {
             if (!stRef) return
+            const target = stRef.start + SNAPS[i] * (stRef.end - stRef.start)
+            // already there (e.g. the hero glide landed exactly on the snap):
+            // skip the corrective glide so the next gesture responds instantly
+            if (Math.abs(window.scrollY - target) < 4) {
+              animating = false
+              return
+            }
             animating = true
             window.__markAutoScroll?.(dur)
-            const target = stRef.start + SNAPS[i] * (stRef.end - stRef.start)
             const lenis = window.__lenis
             if (lenis) {
               lenis.scrollTo(target, {
@@ -106,7 +112,7 @@ export default function Story() {
                   // short cooldown so trackpad momentum can't double-step
                   setTimeout(() => {
                     animating = false
-                  }, 200)
+                  }, cooldown)
                 },
               })
             } else {
@@ -167,7 +173,8 @@ export default function Story() {
             )
             window.__lenis?.stop()
             obs.enable()
-            glideTo(idx, 0.5)
+            // corrective glide only — short, no step cooldown
+            glideTo(idx, 0.35, 0)
             showBeat(idx, idx !== current)
           }
 
@@ -200,20 +207,26 @@ export default function Story() {
               stRef = self
               if (self.isActive) {
                 // a programmatic scroll (glide/anchor jump) may be passing
-                // through — defer locking until it finishes
-                const wait = (window.__autoScrollUntil || 0) - Date.now()
-                if (wait > 0) {
+                // through — poll until it finishes, then lock immediately
+                if (Date.now() < (window.__autoScrollUntil || 0)) {
                   engaged = false
-                  clearTimeout(engageTimer)
-                  engageTimer = setTimeout(() => {
-                    if (stRef?.isActive && !engaged) engage(stRef)
-                  }, wait + 50)
+                  clearInterval(engageTimer)
+                  engageTimer = setInterval(() => {
+                    if (!stRef?.isActive || engaged) {
+                      clearInterval(engageTimer)
+                      return
+                    }
+                    if (Date.now() >= (window.__autoScrollUntil || 0)) {
+                      clearInterval(engageTimer)
+                      engage(stRef)
+                    }
+                  }, 80)
                 } else {
                   engage(self)
                 }
               } else {
                 engaged = false
-                clearTimeout(engageTimer)
+                clearInterval(engageTimer)
                 obs.disable()
                 window.__lenis?.start()
               }
@@ -234,7 +247,7 @@ export default function Story() {
           })
 
           return () => {
-            clearTimeout(engageTimer)
+            clearInterval(engageTimer)
             beatTl?.kill()
             obs.kill()
             window.__lenis?.start()
