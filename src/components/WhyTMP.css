@@ -45,6 +45,10 @@
   color: var(--text-3);
 }
 
+.audit__col-label {
+  color: var(--text-2);
+}
+
 .audit__col-label--tmp {
   display: inline-flex;
   align-items: center;
