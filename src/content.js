@@ -38,7 +38,7 @@ export const COMPARISON = {
       },
       existing: {
         verdict: 'Weak',
-        detail: 'Third-party attestation, exposed to attack vectors',
+        detail: 'Third-party attestation, exposed to many attack vectors',
       },
     },
     {
