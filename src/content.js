@@ -101,7 +101,7 @@ export const USECASES = {
     },
     {
       title: 'On-chain Institutional Data',
-      detail: 'Emissions, logistics, supply chain or any enterprise data',
+      detail: 'Emissions, logistics or any enterprise data',
     },
   ],
 }

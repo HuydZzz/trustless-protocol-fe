@@ -15,9 +15,7 @@ const ICONS = [
   '/usecases/trustless-ui.png',
   '/usecases/payment-app-handler.png',
   '/usecases/on-chain-did.png',
-  // temporary art reuse — drop "On-chain Institutional Data.png" into Image/
-  // and it gets its own sparkle icon
-  '/usecases/cex-deposit-handler.png',
+  '/usecases/on-chain-institutional-data.png',
 ]
 
 export default function Usecases() {
