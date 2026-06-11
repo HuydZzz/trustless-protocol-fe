@@ -65,6 +65,49 @@ export default function Hero() {
             ease: 'none',
           })
           .to('.hero__inner', { autoAlpha: 0.15, ease: 'none' }, 0)
+
+        // one downward gesture in the hero glides straight to the story
+        if (window.matchMedia('(min-width: 801px) and (prefers-reduced-motion: no-preference)').matches) {
+          let gliding = false
+          ScrollTrigger.create({
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            onLeave: () => {
+              gliding = false
+            },
+            onEnterBack: () => {
+              gliding = false
+            },
+            onUpdate: (self) => {
+              if (gliding || self.direction <= 0 || self.progress < 0.03) return
+              const story = document.querySelector('#story')
+              if (!story) return
+              gliding = true
+              // land on the story's first beat snap point (5% into the pin)
+              // so the stepped navigation engages immediately
+              const storyTop = story.getBoundingClientRect().top + window.scrollY
+              const target =
+                storyTop + Math.max(0, story.offsetHeight - window.innerHeight) * 0.05
+              const lenis = window.__lenis
+              if (lenis) {
+                lenis.scrollTo(target, {
+                  duration: 0.9,
+                  lock: true,
+                  easing: (t) => 1 - Math.pow(1 - t, 3),
+                  onComplete: () => {
+                    gliding = false
+                  },
+                })
+              } else {
+                window.scrollTo({ top: target, behavior: 'smooth' })
+                setTimeout(() => {
+                  gliding = false
+                }, 900)
+              }
+            },
+          })
+        }
       })
 
       if (document.fonts && document.fonts.status !== 'loaded') {
