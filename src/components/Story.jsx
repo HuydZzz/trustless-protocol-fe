@@ -32,17 +32,66 @@ export default function Story() {
             }),
           )
 
-          // stepped navigation: while the story is pinned, page scroll is locked
-          // and each wheel/touch gesture moves exactly one beat
+          /* ── beat transitions are TIME-based, decoupled from scroll, so
+                content always reveals fully no matter where the scroll rests ── */
+          let current = 0
+          let beatTl = null
+
+          const setDots = (i) =>
+            dots.forEach((d, k) => d.classList.toggle('is-active', k === i))
+
+          const showBeat = (next, instant = false) => {
+            if (next === current && !instant) return
+            const prev = beats[current]
+            const nextEl = beats[next]
+            const lines = splits[next].lines
+            const extras = nextEl.querySelectorAll('.story__extra')
+            current = next
+            setDots(next)
+            beatTl?.kill()
+
+            if (instant) {
+              beats.forEach((b, k) => gsap.set(b, { autoAlpha: k === next ? 1 : 0, y: 0 }))
+              gsap.set(lines, { yPercent: 0 })
+              if (extras.length) gsap.set(extras, { autoAlpha: 1, y: 0 })
+              return
+            }
+
+            beatTl = gsap.timeline()
+            if (prev !== nextEl) {
+              beatTl.to(prev, { autoAlpha: 0, y: -24, duration: 0.3, ease: 'power2.in' })
+              beatTl.set(prev, { y: 0 })
+            }
+            beatTl.fromTo(
+              nextEl,
+              { autoAlpha: 0, y: 0 },
+              { autoAlpha: 1, duration: 0.35, ease: 'power1.out' },
+              0.22,
+            )
+            beatTl.fromTo(
+              lines,
+              { yPercent: 125 },
+              { yPercent: 0, duration: 0.85, stagger: 0.07, ease: 'power4.out' },
+              0.28,
+            )
+            if (extras.length) {
+              beatTl.fromTo(
+                extras,
+                { autoAlpha: 0, y: 24 },
+                { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' },
+                0.55,
+              )
+            }
+          }
+
+          /* ── stepped scrolling: page locks inside the pin, one gesture = one beat ── */
           const SNAPS = [0.05, 0.5, 0.95]
           const ease = (t) => 1 - Math.pow(1 - t, 3)
           let stRef = null
-          let beatIdx = 0
           let animating = false
 
-          const scrollToBeat = (i, dur = 0.85) => {
+          const glideTo = (i, dur = 0.8) => {
             if (!stRef) return
-            beatIdx = i
             animating = true
             const target = stRef.start + SNAPS[i] * (stRef.end - stRef.start)
             const lenis = window.__lenis
@@ -79,12 +128,13 @@ export default function Story() {
 
           const step = (dir) => {
             if (animating) return
-            const next = beatIdx + dir
+            const next = current + dir
             if (next < 0 || next > 2) {
               exitPin(dir)
               return
             }
-            scrollToBeat(next)
+            glideTo(next)
+            showBeat(next)
           }
 
           const obs = Observer.create({
@@ -97,82 +147,46 @@ export default function Story() {
           })
           obs.disable()
 
-          const tl = gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: 'top top',
-              end: 'bottom bottom',
-              pin: '.story__stage',
-              pinSpacing: false,
-              scrub: 0.6,
-              refreshPriority: 3,
-              onToggle: (self) => {
-                stRef = self
-                if (self.isActive) {
-                  beatIdx = SNAPS.reduce(
-                    (best, s, i) =>
-                      Math.abs(s - self.progress) < Math.abs(SNAPS[best] - self.progress)
-                        ? i
-                        : best,
-                    0,
-                  )
-                  window.__lenis?.stop()
-                  obs.enable()
-                  scrollToBeat(beatIdx, 0.5)
-                } else {
-                  obs.disable()
-                  window.__lenis?.start()
-                }
-              },
-              onUpdate: (self) => {
-                stRef = self
-                glState.story = self.progress * 3
-                const active = Math.min(2, Math.floor(self.progress * 3))
-                dots.forEach((d, i) => d.classList.toggle('is-active', i === active))
-              },
-              onLeave: () => {
-                glState.story = 3
-              },
-              onLeaveBack: () => {
-                glState.story = -1
-              },
+          /* ── pin + canvas state; no scrubbed content animation ── */
+          ScrollTrigger.create({
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            pin: '.story__stage',
+            pinSpacing: false,
+            refreshPriority: 3,
+            onToggle: (self) => {
+              stRef = self
+              if (self.isActive) {
+                const idx = SNAPS.reduce(
+                  (best, s, i) =>
+                    Math.abs(s - self.progress) < Math.abs(SNAPS[best] - self.progress)
+                      ? i
+                      : best,
+                  0,
+                )
+                window.__lenis?.stop()
+                obs.enable()
+                glideTo(idx, 0.5)
+                showBeat(idx, idx !== current)
+              } else {
+                obs.disable()
+                window.__lenis?.start()
+              }
+            },
+            onUpdate: (self) => {
+              stRef = self
+              glState.story = self.progress * 3
+            },
+            onLeave: () => {
+              glState.story = 3
+            },
+            onLeaveBack: () => {
+              glState.story = -1
             },
           })
 
-          const show = (i, at, hold) => {
-            const beat = beats[i]
-            const lines = splits[i].lines
-            if (at !== null) {
-              tl.fromTo(
-                beat,
-                { autoAlpha: 0 },
-                { autoAlpha: 1, duration: 0.08, ease: 'power1.in' },
-                at,
-              )
-              tl.fromTo(
-                lines,
-                { yPercent: 125 },
-                { yPercent: 0, duration: 0.1, stagger: 0.018, ease: 'power2.out' },
-                at,
-              )
-              const extras = beat.querySelectorAll('.story__extra')
-              if (extras.length) {
-                tl.fromTo(
-                  extras,
-                  { autoAlpha: 0, y: 30 },
-                  { autoAlpha: 1, y: 0, duration: 0.08, stagger: 0.015, ease: 'power2.out' },
-                  at + 0.04,
-                )
-              }
-            }
-            if (hold !== null) {
-              tl.to(beat, { autoAlpha: 0, y: -30, duration: 0.06, ease: 'power1.out' }, hold)
-            }
-          }
-
-          // beat A is on stage before the pin starts — its reveal is a normal
-          // (non-scrubbed) tween as the section scrolls in
+          // beat A is on stage before the pin starts — reveal as the section scrolls in
           gsap.set(beats[0], { autoAlpha: 1 })
           gsap.fromTo(
             splits[0].lines,
@@ -186,12 +200,8 @@ export default function Story() {
             },
           )
 
-          // beat windows on a 0..1 timeline (×3 = beat index)
-          show(0, null, 0.29)
-          show(1, 0.35, 0.62)
-          show(2, 0.68, null)
-
           return () => {
+            beatTl?.kill()
             obs.kill()
             window.__lenis?.start()
             splits.forEach((s) => s.revert())
