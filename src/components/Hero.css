@@ -47,7 +47,11 @@
   color: var(--text-3);
   font-size: clamp(26px, 2.6vw, 38px);
   letter-spacing: 0.18em;
-  margin-top: clamp(4px, 0.8vh, 8px);
+}
+
+/* pull the whole acronym line up into the title's descender space */
+.hero__line--acronym {
+  margin-top: clamp(-46px, -2.9vw, -24px);
 }
 
 .hero__word .slash {
