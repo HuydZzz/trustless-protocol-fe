@@ -369,7 +369,6 @@ export default function Story() {
               <em>Nowhere near as secure</em> as the chains themselves.
             </h2>
             <div className="story__stat story__extra">
-              <span className="story__stat-lead">They are responsible for</span>
               <span
                 className="story__counter hl hl--danger"
                 aria-label="over 3 billion dollars lost to hacks"
