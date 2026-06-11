@@ -351,8 +351,10 @@ export default function Story() {
             <h2 className="story__statement">
               Blockchains are <span className="hl hl--accent">secure</span>.
               <br />
-              But they <span className="hl hl--danger">can&rsquo;t talk</span> by
-              themselves.
+              <span className="story__line-dim">
+                But they <span className="hl hl--danger">can&rsquo;t talk</span> by
+                themselves.
+              </span>
             </h2>
           </article>
 

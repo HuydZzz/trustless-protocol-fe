@@ -95,6 +95,14 @@
   color: var(--accent);
 }
 
+/* dimmed phrase whose highlighted words keep full strength */
+.story__line-dim {
+  color: var(--text-3);
+}
+.story__line-dim .hl {
+  color: var(--text-1);
+}
+
 /* marker-pen highlight that sweeps in behind key phrases */
 .hl {
   background-repeat: no-repeat;
