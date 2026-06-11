@@ -66,9 +66,30 @@
 
 .audit__cell {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 2vw, 32px);
+  padding: clamp(28px, 4.5vh, 48px) 0;
+}
+
+.audit__cell-text {
+  display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: clamp(28px, 4.5vh, 48px) 0;
+}
+
+/* the glyph sits right of the copy — quiet, hairline, fixed footprint */
+.audit__cell-art {
+  flex-shrink: 0;
+  width: clamp(110px, 10.5vw, 160px);
+  display: flex;
+}
+.audit__cell-art svg {
+  width: 100%;
+  height: auto;
+}
+.audit__cell--existing .audit__cell-art {
+  opacity: 0.8;
 }
 
 /* a single vertical hairline separates the two columns */
@@ -117,6 +138,13 @@
   .audit__cell--existing {
     border-left: 0;
     padding-left: 0;
+  }
+  /* keep mobile cells purely typographic */
+  .audit__cell-art {
+    display: none;
+  }
+  .audit__cell {
+    align-items: flex-start;
   }
   /* column identity returns as mono labels above each block */
   .audit__cell--tmp::before {

@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
 import { COMPARISON } from '../content'
+import { AUDIT_ART } from './auditArt'
 import './WhyTMP.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrambleTextPlugin)
@@ -108,14 +109,20 @@ export default function WhyTMP() {
           <div className="audit__row" key={row.label}>
             <h3 className="audit__criterion">{row.label}</h3>
             <div className="audit__cell audit__cell--tmp">
-              <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
-                {row.tmp.verdict}
-              </p>
-              <p className="audit__detail">{row.tmp.detail}</p>
+              <div className="audit__cell-text">
+                <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
+                  {row.tmp.verdict}
+                </p>
+                <p className="audit__detail">{row.tmp.detail}</p>
+              </div>
+              <span className="audit__cell-art">{AUDIT_ART[row.label]?.tmp}</span>
             </div>
             <div className="audit__cell audit__cell--existing">
-              <p className="audit__verdict">{row.existing.verdict}</p>
-              <p className="audit__detail">{row.existing.detail}</p>
+              <div className="audit__cell-text">
+                <p className="audit__verdict">{row.existing.verdict}</p>
+                <p className="audit__detail">{row.existing.detail}</p>
+              </div>
+              <span className="audit__cell-art">{AUDIT_ART[row.label]?.existing}</span>
             </div>
           </div>
         ))}
