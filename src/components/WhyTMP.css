@@ -4,7 +4,7 @@
 }
 
 .audit__header {
-  margin-bottom: clamp(32px, 5vh, 56px);
+  margin-bottom: clamp(36px, 6vh, 64px);
 }
 
 .audit__title {
@@ -16,31 +16,24 @@
   white-space: nowrap;
 }
 
-/* compact comparison table — all three criteria visible, no pinned scroll */
+/* pure typographic spec sheet — hairlines only, no boxes */
 .audit__table {
   display: flex;
   flex-direction: column;
+  border-bottom: 1px solid var(--line);
 }
 
 .audit__cols,
 .audit__row {
   display: grid;
-  grid-template-columns: minmax(110px, 0.45fr) 1fr 1fr;
-  gap: clamp(16px, 2.4vw, 40px);
-}
-
-.audit__cols {
+  grid-template-columns: minmax(110px, 0.42fr) 1fr 1fr;
+  gap: clamp(20px, 3vw, 56px);
   align-items: start;
-}
-
-/* both cards in a row stretch to the same height */
-.audit__row {
-  align-items: stretch;
 }
 
 .audit__cols {
   border-bottom: 1px solid var(--line);
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   color: var(--text-3);
 }
 
@@ -52,58 +45,38 @@
 }
 
 .audit__row {
-  padding: clamp(20px, 3vh, 32px) 0;
-  border-bottom: 1px solid var(--line);
-  visibility: hidden;
-  opacity: 0;
+  padding: clamp(28px, 4.5vh, 48px) 0;
+}
+
+.audit__row + .audit__row {
+  border-top: 1px solid var(--line);
 }
 
 .audit__criterion {
   font-size: clamp(20px, 2.2vw, 30px);
   font-weight: 300;
   letter-spacing: -0.02em;
-  padding-top: 4px;
+  color: var(--text-1);
 }
 
-/* flat dark cards — no glass */
 .audit__cell {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: clamp(16px, 1.8vw, 22px);
-  border: 1px solid var(--line);
-  border-radius: clamp(16px, 1.6vw, 22px);
-  background: rgba(14, 19, 17, 0.85);
-  overflow: hidden;
+  gap: 12px;
 }
 
+/* a single vertical hairline separates the two columns */
 .audit__cell--existing {
-  color: var(--text-3);
-}
-
-.audit__cell--tmp {
-  border-color: rgba(0, 255, 148, 0.25);
-}
-
-.diagram {
-  width: min(170px, 100%);
-  height: auto;
-  color: rgba(242, 245, 243, 0.45);
-}
-
-.diagram__label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 3vw, 56px);
 }
 
 .audit__verdict {
-  position: relative;
-  width: fit-content;
-  font-size: 13px;
-  color: var(--text-2);
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-3);
 }
 
 .audit__verdict--tmp {
@@ -111,9 +84,10 @@
 }
 
 .audit__detail {
-  font-size: clamp(13px, 1.05vw, 15px);
-  line-height: 1.55;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.6;
   color: var(--text-2);
+  max-width: 440px;
 }
 
 .audit__cell--existing .audit__detail {
@@ -126,27 +100,22 @@
   }
   .audit__row {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 22px;
   }
-  .audit__criterion {
-    padding-top: 0;
+  .audit__cell--existing {
+    border-left: 0;
+    padding-left: 0;
   }
-  /* show column identity inside the cards on mobile */
-  .audit__cell--tmp::after {
+  /* column identity returns as mono labels above each block */
+  .audit__cell--tmp::before {
     content: 'TRUSTLESS MESSAGING PROTOCOL';
-    position: absolute;
-    top: 16px;
-    right: 16px;
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.08em;
     color: var(--accent);
   }
-  .audit__cell--existing::after {
+  .audit__cell--existing::before {
     content: 'EXISTING SOLUTION';
-    position: absolute;
-    top: 16px;
-    right: 16px;
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.08em;

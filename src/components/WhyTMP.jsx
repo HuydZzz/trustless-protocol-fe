@@ -4,23 +4,9 @@ import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
 import { COMPARISON } from '../content'
-import {
-  DiagramSecurityTMP,
-  DiagramSecurityExisting,
-  DiagramCostTMP,
-  DiagramCostExisting,
-  DiagramUsecasesTMP,
-  DiagramUsecasesExisting,
-} from './diagrams'
 import './WhyTMP.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrambleTextPlugin)
-
-const DIAGRAMS = [
-  [DiagramSecurityExisting, DiagramSecurityTMP],
-  [DiagramCostExisting, DiagramCostTMP],
-  [DiagramUsecasesExisting, DiagramUsecasesTMP],
-]
 
 export default function WhyTMP() {
   const rootRef = useRef(null)
@@ -48,35 +34,13 @@ export default function WhyTMP() {
           onEnter: () => {
             gsap.fromTo(
               row,
-              { autoAlpha: 0, y: 36 },
+              { autoAlpha: 0, y: 32 },
               { autoAlpha: 1, y: 0, duration: 0.9, delay: i * 0.06, ease: 'power3.out' },
-            )
-            const strokes = row.querySelectorAll('.diagram [stroke]:not(.d-solid):not(.d-dash)')
-            gsap.fromTo(
-              strokes,
-              { strokeDasharray: 1, strokeDashoffset: 1 },
-              { strokeDashoffset: 0, duration: 1, stagger: 0.05, ease: 'power2.inOut' },
-            )
-            const dashes = row.querySelectorAll('.diagram .d-dash')
-            if (dashes.length) {
-              gsap.fromTo(dashes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, delay: 0.3 })
-            }
-            const solids = row.querySelectorAll('.diagram .d-solid')
-            gsap.fromTo(
-              solids,
-              { autoAlpha: 0, scale: 0.4, transformOrigin: '50% 50%' },
-              {
-                autoAlpha: 1,
-                scale: 1,
-                duration: 0.7,
-                delay: 0.35,
-                stagger: 0.05,
-                ease: 'back.out(1.7)',
-              },
             )
             const verdict = row.querySelector('.audit__verdict--tmp')
             gsap.to(verdict, {
-              duration: 0.8,
+              duration: 0.9,
+              delay: 0.25,
               scrambleText: { text: verdict.dataset.text, chars: '01/<>#', speed: 1 },
               ease: 'none',
             })
@@ -102,29 +66,21 @@ export default function WhyTMP() {
           <span className="audit__col-label">Existing solution</span>
         </div>
 
-        {COMPARISON.rows.map((row, i) => {
-          const [ExistingDiagram, TmpDiagram] = DIAGRAMS[i]
-          return (
-            <div className="audit__row" key={row.label}>
-              <h3 className="audit__criterion">{row.label}</h3>
-              <div className="audit__cell audit__cell--tmp">
-                <TmpDiagram />
-                <p
-                  className="audit__verdict audit__verdict--tmp mono"
-                  data-text={row.tmp.verdict}
-                >
-                  {row.tmp.verdict}
-                </p>
-                <p className="audit__detail">{row.tmp.detail}</p>
-              </div>
-              <div className="audit__cell audit__cell--existing">
-                <ExistingDiagram />
-                <p className="audit__verdict mono">{row.existing.verdict}</p>
-                <p className="audit__detail">{row.existing.detail}</p>
-              </div>
+        {COMPARISON.rows.map((row) => (
+          <div className="audit__row" key={row.label}>
+            <h3 className="audit__criterion">{row.label}</h3>
+            <div className="audit__cell audit__cell--tmp">
+              <p className="audit__verdict audit__verdict--tmp" data-text={row.tmp.verdict}>
+                {row.tmp.verdict}
+              </p>
+              <p className="audit__detail">{row.tmp.detail}</p>
             </div>
-          )
-        })}
+            <div className="audit__cell audit__cell--existing">
+              <p className="audit__verdict">{row.existing.verdict}</p>
+              <p className="audit__detail">{row.existing.detail}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )
