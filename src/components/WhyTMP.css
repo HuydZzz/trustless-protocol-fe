@@ -103,7 +103,7 @@
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  color: var(--text-3);
+  color: var(--text-1);
 }
 
 .audit__verdict--tmp {
@@ -117,9 +117,6 @@
   max-width: 440px;
 }
 
-.audit__cell--existing .audit__detail {
-  color: var(--text-3);
-}
 
 @media (max-width: 900px) {
   .audit__cols {
