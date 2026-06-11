@@ -144,6 +144,12 @@ export default function Footer() {
       </div>
 
       <div className="footer__cols">
+        <div className="footer__col footer__col--meta">
+          <p className="mono footer__verified">
+            <span className="dot dot--pulse" /> All channels verified
+          </p>
+          <p className="mono footer__copy">© 2026 Trustless Messaging Protocol</p>
+        </div>
         {COLUMNS.map((col) => (
           <div className="footer__col" key={col.title}>
             <p className="footer__col-title">{col.title}</p>
@@ -169,12 +175,6 @@ export default function Footer() {
             </ul>
           </div>
         ))}
-        <div className="footer__col footer__col--meta">
-          <p className="mono footer__verified">
-            <span className="dot dot--pulse" /> All channels verified
-          </p>
-          <p className="mono footer__copy">© 2026 Trustless Messaging Protocol</p>
-        </div>
       </div>
 
       <div className="footer__wordmark-wrap" aria-hidden="true">

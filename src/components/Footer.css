@@ -78,9 +78,9 @@
 /* columns */
 .footer__cols {
   display: grid;
-  /* Protocol and Socials sit close together; meta takes the right side */
-  grid-template-columns: auto auto 1fr;
-  gap: clamp(56px, 9vw, 140px);
+  /* meta on the left; Protocol and Socials sit together flush right */
+  grid-template-columns: 1fr auto auto;
+  gap: clamp(40px, 6vw, 96px);
   border-top: 1px solid var(--line);
   padding-top: 40px;
 }
@@ -111,7 +111,7 @@
   flex-direction: column;
   gap: 12px;
   justify-content: flex-end;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .footer__verified {
@@ -150,6 +150,9 @@
 @media (max-width: 900px) {
   .footer__cols {
     grid-template-columns: 1fr 1fr;
+  }
+  .footer__col--meta {
+    order: 3;
   }
   .footer__form {
     flex-wrap: wrap;
