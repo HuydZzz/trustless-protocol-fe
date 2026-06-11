@@ -103,7 +103,8 @@
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  color: var(--text-1);
+  /* readable but a clear step below the accent verdicts next door */
+  color: var(--text-2);
 }
 
 .audit__verdict--tmp {
