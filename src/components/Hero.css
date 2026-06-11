@@ -45,9 +45,9 @@
 /* the acronym line under the title — small mono note, same voice as Powered by ZK */
 .hero__word--acronym {
   color: var(--text-3);
-  font-size: clamp(18px, 1.8vw, 26px);
-  letter-spacing: 0.16em;
-  margin-top: clamp(10px, 1.6vh, 18px);
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: 0.18em;
+  margin-top: clamp(4px, 0.8vh, 8px);
 }
 
 .hero__word .slash {
