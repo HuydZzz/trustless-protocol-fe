@@ -170,9 +170,9 @@ export default function Story() {
           {/* Beat B */}
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
-              The middleware infrastructures (a.k.a. bridges, oracles,&hellip;) that
-              help connect to blockchains are <em>Expensive</em> and{' '}
-              <em>Nowhere Near As Secure</em> as the blockchains they connect to.
+              The middleware connecting blockchains (a.k.a. bridges, oracles,&hellip;)
+              is <em>Expensive</em> and <em>Nowhere Near As Secure</em> as the chains
+              themselves.
             </h2>
             <div className="story__stat story__extra">
               <span className="story__stat-lead">They are responsible for</span>
@@ -185,9 +185,9 @@ export default function Story() {
           {/* Beat C */}
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
-              TMP is the solution. With TMP, blockchains can talk{' '}
+              TMP is the solution. Blockchains can talk{' '}
               <span className="story__accent">by themselves</span>. Your on-chain
-              data will be transportable, secured by its own source blockchain.
+              data becomes transportable, secured by its own source blockchain.
             </h2>
           </article>
         </div>

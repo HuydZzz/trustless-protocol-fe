@@ -34,12 +34,11 @@ export const COMPARISON = {
       tmp: {
         verdict: 'Strong',
         detail:
-          "TMP uses the source blockchain's consensus to verify its own data, achieving the highest level of security with no trust assumptions",
+          "Data is verified by the source blockchain's own consensus with no trust assumptions",
       },
       existing: {
         verdict: 'Weak',
-        detail:
-          'Relies on third-party infrastructure for attestation of data, exposed to various attack vectors',
+        detail: 'Third-party attestation, exposed to attack vectors',
       },
     },
     {
@@ -50,8 +49,7 @@ export const COMPARISON = {
       },
       existing: {
         verdict: 'Very expensive',
-        detail:
-          'Complex multi-node infrastructures require high costs for both integration and operation',
+        detail: 'Complex multi-node infrastructure, costly to integrate and operate',
       },
     },
     {
@@ -75,7 +73,7 @@ export const USECASES = {
   cards: [
     {
       title: 'Oracle',
-      detail: 'Truthful blockchain data source for another blockchain',
+      detail: 'Truthful data source for another blockchain',
     },
     {
       title: 'CEX Deposit Handler',
@@ -91,7 +89,7 @@ export const USECASES = {
     },
     {
       title: 'Trustless UI',
-      detail: 'Secured UI showing data actually backed by the chain consensus',
+      detail: 'UI showing data backed by chain consensus',
     },
     {
       title: 'Payment App Handler',
