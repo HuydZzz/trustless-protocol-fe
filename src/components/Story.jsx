@@ -153,12 +153,16 @@ export default function Story() {
             const sec = rootRef.current
             const secTop = sec.getBoundingClientRect().top + window.scrollY
             const target = dir > 0 ? secTop + sec.offsetHeight : stRef.start - 4
-            window.__markAutoScroll?.(0.9)
+            // upward exit is a ~90px hop — keep it quick and unlocked so the
+            // user's momentum carries straight on into the hero; downward
+            // stays locked to protect the Why TMP rest point
+            const dist = Math.abs(target - window.scrollY)
+            const dur = dir > 0 ? 0.9 : Math.min(0.5, Math.max(0.25, dist / 1200))
+            window.__markAutoScroll?.(dur)
             if (lenis) {
-              // lock so wheel momentum can't drift past the rest point
               lenis.scrollTo(target, {
-                duration: 0.9,
-                lock: true,
+                duration: dur,
+                lock: dir > 0,
                 easing: ease,
                 onComplete: () => {
                   window.__autoScrollUntil = 0
