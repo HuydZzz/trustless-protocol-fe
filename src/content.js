@@ -99,5 +99,9 @@ export const USECASES = {
       title: 'On-chain DID',
       detail: 'DID registered on-chain',
     },
+    {
+      title: 'On-chain Institutional Data',
+      detail: 'Emission tracking, logistics, supply chain or any enterprise data',
+    },
   ],
 }

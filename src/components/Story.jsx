@@ -342,9 +342,12 @@ export default function Story() {
           <article className="story__beat story__beat--solution">
             <h2 className="story__statement">
               TMP is the solution. Blockchains can talk{' '}
-              <span className="story__accent">by themselves</span>. Your on-chain
-              data becomes transportable, secured by its own source blockchain.
+              <span className="story__accent">by themselves</span>.
             </h2>
+            <p className="story__dim story__extra">
+              Your on-chain data becomes transportable, secured by its own source
+              blockchain.
+            </p>
           </article>
         </div>
       </div>
