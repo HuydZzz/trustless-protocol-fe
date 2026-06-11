@@ -146,9 +146,10 @@
     border-left: 0;
     padding-left: 0;
   }
-  /* keep mobile cells purely typographic */
+  /* the glyph drops below the copy at narrow widths */
   .audit__cell-art {
-    display: none;
+    width: 148px;
+    margin-top: 4px;
   }
   /* stack: mono label above the copy so every block aligns flush left */
   .audit__cell {
