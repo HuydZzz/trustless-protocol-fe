@@ -383,8 +383,9 @@ export default function Story() {
               can talk <span className="hl hl--accent">by themselves</span>.
             </h2>
             <p className="story__dim story__extra">
-              Your on-chain data becomes transportable, secured by its own source
-              blockchain.
+              Your on-chain data becomes{' '}
+              <span className="hl hl--accent">transportable</span>, secured by its
+              own <span className="hl hl--accent">source blockchain</span>.
             </p>
           </article>
         </div>
