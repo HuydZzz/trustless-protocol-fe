@@ -75,11 +75,6 @@
   padding-bottom: clamp(14px, 2.2vh, 24px);
 }
 
-/* the proof ticker sits flush at the hero's bottom edge, full-bleed */
-.hero .ticker {
-  margin: 0 calc(-1 * var(--gutter));
-  border-bottom: 0;
-}
 
 .hero__rail-content {
   display: flex;

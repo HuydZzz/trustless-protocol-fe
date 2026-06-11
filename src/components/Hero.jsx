@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import glState from '../gl/glState'
 import { HERO } from '../content'
-import ProofTicker from './ProofTicker'
 import './Hero.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
@@ -44,7 +43,6 @@ export default function Hero() {
             { autoAlpha: 1, duration: 0.8 },
             0.8,
           )
-          .fromTo('.ticker', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 0.9)
 
         if (window.__tmpLoaderDone) intro.play(0)
         else window.addEventListener('tmp:loader-done', () => intro.play(0), { once: true })
@@ -163,8 +161,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <ProofTicker />
     </section>
   )
 }
