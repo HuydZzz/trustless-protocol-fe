@@ -147,6 +147,23 @@ export default function Story() {
           })
           obs.disable()
 
+          // beat A is on stage before the pin starts — reveal as the section
+          // scrolls in. MUST run before the pin trigger is created: on a reload
+          // mid-section, the pin's onToggle instantly switches to the right
+          // beat and nothing may re-show beat A afterwards.
+          gsap.set(beats[0], { autoAlpha: 1 })
+          gsap.fromTo(
+            splits[0].lines,
+            { yPercent: 125 },
+            {
+              yPercent: 0,
+              duration: 1,
+              stagger: 0.09,
+              ease: 'power4.out',
+              scrollTrigger: { trigger: rootRef.current, start: 'top 70%' },
+            },
+          )
+
           /* ── pin + canvas state; no scrubbed content animation ── */
           ScrollTrigger.create({
             trigger: rootRef.current,
@@ -185,20 +202,6 @@ export default function Story() {
               glState.story = -1
             },
           })
-
-          // beat A is on stage before the pin starts — reveal as the section scrolls in
-          gsap.set(beats[0], { autoAlpha: 1 })
-          gsap.fromTo(
-            splits[0].lines,
-            { yPercent: 125 },
-            {
-              yPercent: 0,
-              duration: 1,
-              stagger: 0.09,
-              ease: 'power4.out',
-              scrollTrigger: { trigger: rootRef.current, start: 'top 70%' },
-            },
-          )
 
           return () => {
             beatTl?.kill()
