@@ -16,7 +16,7 @@
   white-space: nowrap;
 }
 
-/* pure typographic spec sheet — hairlines only, no boxes */
+/* typographic spec sheet + one hairline drawing per row on the right */
 .audit__table {
   display: flex;
   flex-direction: column;
@@ -26,20 +26,12 @@
 .audit__cols,
 .audit__row {
   display: grid;
-  grid-template-columns: minmax(110px, 0.42fr) 1fr 1fr;
-  gap: clamp(20px, 3vw, 56px);
+  grid-template-columns: minmax(100px, 0.38fr) 1fr 1fr minmax(170px, 0.62fr);
+  gap: clamp(18px, 2.6vw, 48px);
 }
 
 .audit__cols {
   align-items: start;
-}
-
-/* cells stretch the full row height so the vertical hairline runs unbroken */
-.audit__row {
-  align-items: stretch;
-}
-
-.audit__cols {
   border-bottom: 1px solid var(--line);
   padding-bottom: 16px;
   color: var(--text-3);
@@ -50,6 +42,11 @@
   align-items: center;
   gap: 8px;
   color: var(--text-1);
+}
+
+/* cells stretch the full row height so the vertical hairline runs unbroken */
+.audit__row {
+  align-items: stretch;
 }
 
 .audit__row + .audit__row {
@@ -66,35 +63,15 @@
 
 .audit__cell {
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: clamp(14px, 1.6vw, 24px);
+  flex-direction: column;
+  gap: 12px;
   padding: clamp(28px, 4.5vh, 48px) 0;
 }
 
-.audit__icon {
-  width: clamp(48px, 4.5vw, 68px);
-  height: auto;
-  flex-shrink: 0;
-  margin-top: -4px;
-}
-
-/* the existing side reads as "switched off" */
-.audit__cell--existing .audit__icon {
-  filter: grayscale(1) brightness(1.4);
-  opacity: 0.4;
-}
-
-.audit__text {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* a single vertical hairline separates the two columns */
+/* a single vertical hairline separates the two text columns */
 .audit__cell--existing {
   border-left: 1px solid var(--line);
-  padding-left: clamp(20px, 3vw, 56px);
+  padding-left: clamp(18px, 2.6vw, 48px);
 }
 
 .audit__verdict {
@@ -113,11 +90,38 @@
   font-size: clamp(14px, 1.1vw, 16px);
   line-height: 1.6;
   color: var(--text-2);
-  max-width: 440px;
+  max-width: 400px;
 }
 
 .audit__cell--existing .audit__detail {
   color: var(--text-3);
+}
+
+/* the drawing column */
+.audit__art {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(20px, 3vh, 32px) 0;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(18px, 2.6vw, 48px);
+}
+
+.audit__art-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  color: rgba(242, 245, 243, 0.5);
+}
+
+@media (max-width: 1024px) {
+  .audit__cols,
+  .audit__row {
+    grid-template-columns: minmax(100px, 0.38fr) 1fr 1fr;
+  }
+  .audit__art {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {
