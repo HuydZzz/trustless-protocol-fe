@@ -361,16 +361,16 @@ export default function Story() {
           {/* Beat B */}
           <article className="story__beat story__beat--danger">
             <h2 className="story__statement">
-              The middleware connecting blockchains is <em>Expensive</em> and{' '}
-              <em>Nowhere Near As Secure</em> as the chains themselves.
+              The bridges connecting blockchain data are <em>Expensive</em> and{' '}
+              <em>Nowhere near as secure</em> as the chains themselves.
             </h2>
             <div className="story__stat story__extra">
               <span className="story__stat-lead">They are responsible for</span>
               <span
                 className="story__counter hl hl--danger"
-                aria-label="3 billion dollars hacked"
+                aria-label="around 3 billion dollars hacked"
               >
-                $3B hacked
+                ~$3B hacked
               </span>
             </div>
           </article>
