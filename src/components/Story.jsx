@@ -135,8 +135,19 @@ export default function Story() {
             const secTop = sec.getBoundingClientRect().top + window.scrollY
             const target = dir > 0 ? secTop + sec.offsetHeight : stRef.start - 4
             window.__markAutoScroll?.(0.9)
-            if (lenis) lenis.scrollTo(target, { duration: 0.9, easing: ease })
-            else window.scrollTo({ top: target, behavior: 'smooth' })
+            if (lenis) {
+              // lock so wheel momentum can't drift past the rest point
+              lenis.scrollTo(target, {
+                duration: 0.9,
+                lock: true,
+                easing: ease,
+                onComplete: () => {
+                  window.__autoScrollUntil = 0
+                },
+              })
+            } else {
+              window.scrollTo({ top: target, behavior: 'smooth' })
+            }
           }
 
           const step = (dir) => {

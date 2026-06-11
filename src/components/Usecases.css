@@ -1,5 +1,6 @@
 .uc {
   position: relative;
+  --uc-gap: clamp(16px, 1.8vw, 28px);
 }
 
 .uc__stage {
@@ -7,9 +8,9 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(20px, 3.5vh, 40px);
-  padding-top: 90px;
-  padding-bottom: 36px;
+  gap: clamp(28px, 5vh, 56px);
+  padding-top: 110px;
+  padding-bottom: 48px;
   overflow: hidden;
 }
 
@@ -36,18 +37,33 @@
   color: var(--text-3);
 }
 
-/* rail */
+/* self-running rail — an infinite marquee of the 7 cards */
 .uc__viewport {
   overflow: hidden;
 }
 
 .uc__track {
   display: flex;
-  gap: clamp(16px, 1.8vw, 28px);
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
   width: max-content;
+  animation: ucMarquee 60s linear infinite;
   will-change: transform;
+}
+
+/* hover anywhere on the rail pauses it for reading */
+.uc__viewport:hover .uc__track {
+  animation-play-state: paused;
+}
+
+.uc__set {
+  display: flex;
+  gap: var(--uc-gap);
+  padding-right: var(--uc-gap);
+}
+
+@keyframes ucMarquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .uc__card {
@@ -69,22 +85,12 @@
   border-color: rgba(62, 207, 142, 0.3);
 }
 
-.uc__card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--text-3);
-}
-
-.uc__card-tag {
-  opacity: 0.6;
-}
-
 /* sparkle PNGs used as alpha masks so the fill follows var(--accent) */
 .uc-icon {
   width: clamp(120px, 12vw, 180px);
   aspect-ratio: 1;
   align-self: center;
+  margin-top: clamp(16px, 3vh, 32px);
   background: var(--accent);
   mask-size: contain;
   mask-repeat: no-repeat;
@@ -152,55 +158,26 @@
   }
 }
 
-/* progress */
-.uc__progress {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.uc__bar {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-  position: relative;
-  overflow: hidden;
-}
-.uc__bar-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.uc__count {
-  color: var(--text-3);
-  font-size: 13px;
-}
-.uc__counter {
-  color: var(--accent);
-}
-
 @media (max-width: 900px) {
   .uc__stage {
     min-height: 0;
     padding-top: 110px;
   }
-  .uc__viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .uc__viewport::-webkit-scrollbar {
-    display: none;
-  }
   .uc__card {
-    scroll-snap-align: start;
     width: min(82vw, 360px);
     height: 440px;
   }
-  .uc__progress {
-    display: none;
+  .uc__track {
+    animation-duration: 45s;
+  }
+}
+
+/* reduced motion: no marquee — let it scroll natively instead */
+@media (prefers-reduced-motion: reduce) {
+  .uc__track {
+    animation: none;
+  }
+  .uc__viewport {
+    overflow-x: auto;
   }
 }

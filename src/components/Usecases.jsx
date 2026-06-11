@@ -22,35 +22,13 @@ export default function Usecases() {
 
   useGSAP(
     (context, contextSafe) => {
-      const track = rootRef.current.querySelector('.uc__track')
       const cards = gsap.utils.toArray('.uc__card')
-      const counterEl = rootRef.current.querySelector('.uc__counter')
-      const barEl = rootRef.current.querySelector('.uc__bar-fill')
-      let lastActive = -1
 
-      const setActive = (i) => {
-        if (i === lastActive) return
-        lastActive = i
-        counterEl.textContent = `0${i + 1}`
-      }
-      setActive(0)
-
-      const drawCard = (card) => {
-        const icon = card.querySelector('.uc-icon')
-        gsap.fromTo(
-          icon,
-          { autoAlpha: 0, scale: 0.5, rotate: -8 },
-          { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(1.6)', overwrite: 'auto' },
-        )
-      }
-
-      const mm = gsap.matchMedia()
-
-      mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-        const getDistance = () => track.scrollWidth - window.innerWidth
-
-        // rest point: hand-scrolling into the section magnetizes to its top,
-        // where the horizontal rail pin engages immediately
+      // rest point: hand-scrolling into the section magnetizes to its top
+      if (
+        window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)')
+          .matches
+      ) {
         let magnetized = false
         ScrollTrigger.create({
           trigger: rootRef.current,
@@ -75,55 +53,40 @@ export default function Usecases() {
                 duration: 0.8,
                 lock: true,
                 easing: (t) => 1 - Math.pow(1 - t, 3),
+                onComplete: () => {
+                  window.__autoScrollUntil = 0
+                },
               })
             } else {
               window.scrollTo({ top: target, behavior: 'smooth' })
             }
           },
         })
+      }
 
-        const tween = gsap.to(track, {
-          x: () => -getDistance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top top',
-            end: () => `+=${getDistance() * 0.85}`,
-            pin: '.uc__stage',
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-            refreshPriority: 5,
-            onUpdate: (self) => {
-              setActive(Math.min(6, Math.floor(self.progress * 7)))
-              gsap.set(barEl, { scaleX: self.progress })
-            },
-          },
-        })
-
-        // each card's border + icon draws in as it enters the viewport horizontally
-        cards.forEach((card) => {
-          ScrollTrigger.create({
-            trigger: card,
-            containerAnimation: tween,
-            start: 'left 90%',
-            once: false,
-            onEnter: () => drawCard(card),
-          })
-        })
-      })
-
-      mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
-        cards.forEach((card) => {
-          ScrollTrigger.create({
-            trigger: card,
-            start: 'top 85%',
-            onEnter: () => drawCard(card),
-          })
-        })
-        ScrollTrigger.create({
-          trigger: rootRef.current,
-          start: 'top 70%',
-        })
+      // header + icons reveal once as the section arrives; cards run on their own
+      gsap.fromTo(
+        '.uc__header',
+        { autoAlpha: 0, y: 28 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: rootRef.current, start: 'top 78%' },
+        },
+      )
+      ScrollTrigger.create({
+        trigger: rootRef.current,
+        start: 'top 70%',
+        once: true,
+        onEnter: () => {
+          gsap.fromTo(
+            '.uc-icon',
+            { autoAlpha: 0, scale: 0.5 },
+            { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.05, ease: 'back.out(1.6)' },
+          )
+        },
       })
 
       // CAD crosshair hover overlay
@@ -155,6 +118,24 @@ export default function Usecases() {
     { scope: rootRef },
   )
 
+  const renderCards = (hidden) =>
+    USECASES.cards.map((c, i) => (
+      <article className="uc__card" key={c.title} aria-hidden={hidden || undefined}>
+        <span
+          className="uc-icon"
+          style={{ maskImage: `url(${ICONS[i]})`, WebkitMaskImage: `url(${ICONS[i]})` }}
+          aria-hidden="true"
+        />
+        <div className="uc__card-bottom">
+          <h3 className="uc__card-title">{c.title}</h3>
+          <p className="uc__card-detail">{c.detail}</p>
+        </div>
+        <span className="uc__cross-x" aria-hidden="true" />
+        <span className="uc__cross-y" aria-hidden="true" />
+        <span className="uc__cross-readout mono" aria-hidden="true" />
+      </article>
+    ))
+
   return (
     <section ref={rootRef} id="usecases" className="uc">
       <div className="uc__stage">
@@ -163,42 +144,13 @@ export default function Usecases() {
           <h2 className="uc__note">{USECASES.note}</h2>
         </header>
 
+        {/* cards run on their own — hover to pause and read */}
         <div className="uc__viewport">
           <div className="uc__track">
-            {USECASES.cards.map((c, i) => {
-              return (
-                <article className="uc__card" key={c.title}>
-                  <div className="uc__card-top mono">
-                    <span>UC/0{i + 1}</span>
-                    <span className="uc__card-tag">Generic data integration</span>
-                  </div>
-                  <span
-                    className="uc-icon"
-                    style={{ maskImage: `url(${ICONS[i]})`, WebkitMaskImage: `url(${ICONS[i]})` }}
-                    aria-hidden="true"
-                  />
-                  <div className="uc__card-bottom">
-                    <h3 className="uc__card-title">{c.title}</h3>
-                    <p className="uc__card-detail">{c.detail}</p>
-                  </div>
-                  <span className="uc__cross-x" aria-hidden="true" />
-                  <span className="uc__cross-y" aria-hidden="true" />
-                  <span className="uc__cross-readout mono" aria-hidden="true" />
-                </article>
-              )
-            })}
+            <div className="uc__set">{renderCards(false)}</div>
+            <div className="uc__set">{renderCards(true)}</div>
           </div>
         </div>
-
-        <footer className="uc__progress section-pad">
-          <span className="uc__bar">
-            <span className="uc__bar-fill" />
-          </span>
-          <span className="uc__count mono">
-            <span className="uc__counter">01</span>
-            <span className="slash">/</span>07
-          </span>
-        </footer>
       </div>
     </section>
   )
